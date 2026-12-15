@@ -7,18 +7,31 @@ const NS = 'http://www.w3.org/2000/svg';
 const f = (v) => (Math.round(v * 100) / 100).toString();
 const pt = (x, y, r) => (r ? { x, y, r } : { x, y });
 
-/* ================= LOADER: the sign draws itself ================= */
+/* ================= LOADER: the mark draws itself, the logo assembles, then flies to its place ================= */
 function runLoader() {
   return new Promise((res) => {
-    const L = $('loader');
-    const heroZoom = () => { const im = document.querySelector('#slides img.on'); if (im && !reduce) im.classList.add('zin'); };
-    if (reduce || !L) { if (L) L.remove(); heroZoom(); res(); return; }
-    const ps = [...L.querySelectorAll('.ld-path')], pen = $('ldpen'), dot = $('lddot');
+    const L = $('loader'), html = document.documentElement;
+    const done = () => html.classList.remove('ld-on');
+    if (reduce || !L) { if (L) L.remove(); done(); res(); return; }
+    const lg = $('ldlogo'), ps = [...L.querySelectorAll('.ld-path')], pen = $('ldpen'), dot = $('lddot');
     const lens = ps.map((p) => p.getTotalLength());
     ps.forEach((p, i) => { p.style.strokeDasharray = lens[i] + ' ' + lens[i]; p.style.strokeDashoffset = lens[i]; p.style.opacity = 1; });
-    /* every stroke of the sign draws at once, start to finish together */
+    /* while only the mark is drawn it sits in the middle; the wordmark then pushes the whole logo to centre */
+    const shift = () => lg.getBoundingClientRect().width * (298 - 99) / 600;
+    lg.style.transition = 'none'; lg.style.transform = 'translateX(' + f(shift()) + 'px)'; lg.getBoundingClientRect(); lg.style.transition = '';
+    /* the wordmark rises in reading order: «інша», then «жінка» */
+    const tx = [...L.querySelectorAll('.ld-txt')].map((p) => ({ p, b: p.getBBox() }));
+    const mid = tx.reduce((m, o) => m + o.b.y + o.b.height / 2, 0) / (tx.length || 1);
+    tx.sort((u, v) => ((u.b.y + u.b.height / 2 > mid) - (v.b.y + v.b.height / 2 > mid)) || (u.b.x - v.b.x))
+      .forEach((o, i) => { o.p.style.transitionDelay = (40 * i) + 'ms'; });
     const pens = ps.map((_, i) => { if (!i) return pen; const c = pen.cloneNode(); pen.parentNode.appendChild(c); return c; });
-    const dur = Math.max(900, Math.max(...lens) / 0.45);
+    const dur = Math.max(560, Math.max(...lens) / 0.95);
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const target = () => {
+      const c = [document.querySelector('.side-logo .logo-svg'), document.querySelector('.bar .logo-svg')];
+      for (const e of c) { if (!e) continue; const r = e.getBoundingClientRect(); if (r.width > 4 && r.bottom > 0) return { r, fill: e.querySelector('path').getAttribute('fill') }; }
+      return null;
+    };
     let t0 = null;
     const step = (t) => {
       if (t0 === null) t0 = t;
@@ -28,12 +41,14 @@ function runLoader() {
         const q = p.getPointAtLength(lens[i] * e);
         pens[i].setAttribute('cx', q.x); pens[i].setAttribute('cy', q.y); pens[i].style.opacity = k < 1 ? 1 : 0;
       });
-      if (k >= 1) {
-        dot.classList.add('on');
-        setTimeout(() => { L.classList.add('out'); heroZoom(); res(); setTimeout(() => L.remove(), 1000); }, 560);
-        return;
-      }
-      requestAnimationFrame(step);
+      if (k < 1) { requestAnimationFrame(step); return; }
+      (async () => {
+        /* the dot pops and, with it, the wordmark comes in on the right while the logo settles to centre */
+        dot.classList.add('on'); L.classList.add('txt'); lg.style.transform = 'translateX(0px)';
+        await wait(1100);
+        /* then the preloader is gone at once and the logo is simply in its place in the header */
+        done(); L.remove(); res();
+      })();
     };
     requestAnimationFrame(step);
   });
@@ -72,38 +87,97 @@ const tail = (d) => d.replace(/^M[^LC]*/, '');
 const RC = 28; /* one corner radius for every turn — the rounded-rectangle corner around the hero message */
 function heroRoute() {
   const hero = $('hero'), hb = hero.getBoundingClientRect();
+  const wasM = hero.classList.contains('measuring'); hero.classList.add('measuring');
   const L = [...hero.querySelectorAll('.hli')].map((e) => rel(e, hb));
+  if (!wasM) hero.classList.remove('measuring');
   const cta = rel($('heroCta'), hb);
   const pad = 22, rl = Math.min(...L.map((b) => b.l)) - pad, rr = Math.max(...L.map((b) => b.r)) + pad, rt = Math.min(...L.map((b) => b.t)) - pad * 0.8, rbm = Math.max(...L.map((b) => b.b)) + pad * 0.8;
   if (!document.querySelector('.side').offsetParent) {
     const gx = hb.width - 10, J = pt(gx, hb.height + 2);
     return { side: false, J, hb, rt, d: 'M' + f(gx) + ' 0 L' + f(gx) + ' ' + f(J.y) };
   }
-  /* two freehand loops round the message, wound clockwise from the top: drawn like the tangle at the end, not a box */
-  const tl = Math.min(...L.map((b) => b.l)), tr = Math.max(...L.map((b) => b.r)), tt = Math.min(...L.map((b) => b.t)), tb = Math.max(...L.map((b) => b.b));
-  const cx = (tl + tr) / 2, cy = (tt + tb) / 2, n = 2.8, A = (tr - tl) / 2 * 1.28 + 18, B = (tb - tt) / 2 * 1.34 + 24;
-  const sp = (v) => Math.sign(v) * Math.pow(Math.abs(v), 2 / n);
-  const loop = [], TURNS = 2, STEP = 6;
-  for (let a = 0; a <= 360 * TURNS; a += STEP) {
-    const t = a / (360 * TURNS), th = (a - 90) * Math.PI / 180;
-    const s = 1 + 0.075 * t + 0.03 * Math.sin(2 * th + 0.7) * Math.sin(t * Math.PI) + 0.015 * Math.sin(5 * th + 1.3) * Math.sin(t * Math.PI);
-    loop.push(pt(cx + 7 * t + A * s * sp(Math.cos(th)), cy - 3 * t + B * s * sp(Math.sin(th))));
-  }
-  const y0 = loop[0].y;
-  const right = Math.max(...loop.map((p) => p.x));
-  /* leave the loops along the top, then one big quarter circle down beside the donate block */
-  const exitX = Math.max(tr + 14, Math.min(right + 90, cta.l - 30));
-  const last = loop[loop.length - 1], yE = last.y, xE = last.x;
-  const J0y = Math.max(cta.t + 40, Math.max(...loop.map((p) => p.y)) + 30);
-  const Rr = Math.max(RC, Math.min(exitX - xE - 40, J0y - yE - 10));
-  const J = pt(exitX, Math.max(J0y, yE + Rr));
-  const P = [pt(loop[0].x - 60, y0), ...loop, pt(xE + 40, yE)];
-  const d = 'M0 ' + f(y0) + ' L' + f(loop[0].x) + ' ' + f(y0) + crPath(P, 1, 1)
-    + ' L' + f(exitX - Rr) + ' ' + f(yE) + ' A' + f(Rr) + ' ' + f(Rr) + ' 0 0 1 ' + f(exitX) + ' ' + f(yE + Rr) + ' L' + f(J.x) + ' ' + f(J.y);
-  /* where each loop ends along the path, so every loop can be drawn with its own ease-in-out */
-  const cut = (n) => 'M0 ' + f(y0) + ' L' + f(loop[0].x) + ' ' + f(y0) + crPath(P.slice(0, n + 2), 1, 1);
-  const per = 360 / STEP;
-  return { side: true, J, hb, rt: y0, d, marks: [cut(1), cut(1 + per), cut(1 + 2 * per)] };
+  /* the thread comes in level with the menu and then follows the reference route (dakshgajjar.com, 1440×900):
+     a hook through line 2, down-left round the start of line 3, one long run along the top of the last line,
+     a loop round its last letters, a little squiggle down. Reference points are mapped line by line onto ours. */
+  const side = document.querySelector('.side'), sbr = side.getBoundingClientRect();
+  const n = L.length, K = n - 3; /* the reference's three lines land on our last three */
+  const LL = L[n - 1], pitch = n > 1 ? L[1].t - L[0].t : LL.h;
+  /* caps fill .05–.95 of a reference line box (Archivo, lh .78); ours sit at .13–.87 (Inter, lh .98) */
+  const Y = (yr) => { const v = (yr - 202) / 165.5, k = Math.floor(v), fr = v - k, i = K + k;
+    const top = i >= 0 && i < n ? L[i].t : L[0].t + pitch * i; return top + (0.13 + (fr - 0.05) / 0.9 * 0.74) * pitch; };
+  const X = (xr) => LL.l + (xr - 34) / 1211 * LL.w;
+  const T = (x, y) => pt(X(x), Y(y));
+  const segs = [];
+  const C = (a, b, c, front) => { const A = T(...a), B = T(...b), Cc = T(...c); segs.push({ d: ' C' + f(A.x) + ' ' + f(A.y) + ' ' + f(B.x) + ' ' + f(B.y) + ' ' + f(Cc.x) + ' ' + f(Cc.y), front, end: Cc }); };
+  const Ln = (a, front) => { const A = T(...a); segs.push({ d: ' L' + f(A.x) + ' ' + f(A.y), front, end: A }); };
+  /* from the sidebar: behind the «З», along under «ЗАСНОВАНА», round the right end of «ЖІНКАМИ.»,
+     back along under it, round the left end of «ПРАЦЮЄМО», then the long run over the last line */
+  const zs = zhStart(sbr);
+  const gap = (i) => L[i + 1].t + 0.114 * pitch; /* just above the caps of the next line */
+  const A = L[n - 4] || L[0], B = L[n - 3] || L[0], P2 = L[n - 2] || L[0];
+  const y0 = Math.max(A.t + A.h * 0.52, zs.y + RC * 2 + 14);
+  const g0 = gap(n - 4 < 0 ? 0 : n - 4), g1 = gap(n - 3), g2 = gap(n - 2);
+  const cub = (c1, c2, e, front) => segs.push({ d: ' C' + f(c1.x) + ' ' + f(c1.y) + ' ' + f(c2.x) + ' ' + f(c2.y) + ' ' + f(e.x) + ' ' + f(e.y), front, end: e });
+  const lin = (e, front) => segs.push({ d: ' L' + f(e.x) + ' ' + f(e.y), front, end: e });
+  /* behind the З, easing down into the gap */
+  const s1 = pt(A.l + A.w * 0.26, g0);
+  cub(pt(A.l + A.w * 0.06, y0), pt(A.l + A.w * 0.12, g0), s1, false);
+  /* along under ЗАСНОВАНА to the end of ЖІНКАМИ., then round its right end */
+  const rR = (g1 - g0) / 2, xr = B.r + 10;
+  lin(pt(xr, g0), true);
+  const kR = Math.min(rR * 1.33, (hb.width - 14 - xr) / 0.75);
+  cub(pt(xr + kR, g0), pt(xr + kR, g1), pt(xr, g1), true);
+  /* back along under ЖІНКАМИ., then down through ПРАЦЮЄМО between «А» and «Ц» */
+  let xc = P2.l + P2.w * 0.3, xcR = xc + P2.h * 0.7;
+  { const el = hero.querySelectorAll('.hli')[n - 2], tn = el && el.firstChild;
+    if (tn && tn.nodeType === 3 && tn.length > 3) {
+      const rg = document.createRange(); rg.setStart(tn, 2); rg.setEnd(tn, 3); const ra = rg.getBoundingClientRect();
+      rg.setStart(tn, 3); rg.setEnd(tn, 4); const rc = rg.getBoundingClientRect();
+      xc = ((ra.right + rc.left) / 2) - hb.left; xcR = rc.right - hb.left + 6;
+    } }
+  const rq = (g2 - g1) / 2 * 0.98, kq = 0.56;
+  lin(pt(xc + rq, g1), true);
+  /* down behind the «Ц» and out under it */
+  cub(pt(xc + rq * (1 - kq), g1), pt(xc, g1 + rq * (1 - kq)), pt(xc, g1 + rq), false);
+  lin(pt(xc, g2 - rq), false);
+  cub(pt(xc, g2 - rq * (1 - kq)), pt(xc + rq * (1 - kq), g2), pt(xc + rq, g2), false);
+  lin(pt(Math.max(xc + rq + 2, xcR), g2), false);
+  Ln([944.1, 537.6], true);
+  C([1131.2, 537.6], [1173.2, 525.1], [1161.6, 604.0], false);
+  /* the sweep under «К» goes into the «О»: in front of «К», behind the stroke of «О», and seen again inside its hole */
+  let oc = null;
+  { const P0 = segs[segs.length - 1].end, P1 = T(1150.0, 682.9);
+    let P2 = T(993.1, 681.4), P3 = T(1012.4, 606.9), xo = null;
+    const el = hero.querySelectorAll('.hli')[n - 1], tn = el && el.firstChild;
+    if (tn && tn.nodeType === 3) { const i = tn.data.toUpperCase().lastIndexOf('О'); if (i >= 0) { const rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + 1); const ro = rg.getBoundingClientRect();
+      xo = ro.right - hb.left + 3;
+      const cx = (ro.left + ro.right) / 2 - hb.left, ym = LL.t + LL.h * 0.52;
+      oc = { x: cx, y: ym + LL.h * 0.06, h: LL.h };
+      P3 = pt(cx, oc.y); P2 = pt(cx + (ro.right - ro.left) * 0.12, LL.t + LL.h * 0.92);
+    } }
+    const bz = (t) => { const u = 1 - t; return u * u * u * P0.x + 3 * u * u * t * P1.x + 3 * u * t * t * P2.x + t * t * t * P3.x; };
+    /* threaded like a ring: over the lower stroke of «О» into its hole, then out behind its top */
+    if (oc || xo === null || bz(1) >= xo) segs.push({ d: ' C' + [P1, P2, P3].map((p) => f(p.x) + ' ' + f(p.y)).join(' '), front: true, end: P3 });
+    else {
+      let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (bz(m) > xo) lo = m; else hi = m; }
+      const t = (lo + hi) / 2, L_ = (p, q) => pt(p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t);
+      const a1 = L_(P0, P1), b1 = L_(P1, P2), c1 = L_(P2, P3), a2 = L_(a1, b1), b2 = L_(b1, c1), M = L_(a2, b2);
+      const cs = (q1, q2, e) => ' C' + [q1, q2, e].map((p) => f(p.x) + ' ' + f(p.y)).join(' ');
+      segs.push({ d: cs(a1, a2, M), front: true, end: M });
+      segs.push({ d: cs(b2, c1, P3), front: false, end: P3 });
+    } }
+  if (oc) { const c2 = T(1086.2, 586.5), e = T(1086.2, 609.9); segs.push({ d: ' C' + f(oc.x) + ' ' + f(oc.y - oc.h * 0.34) + ' ' + f(c2.x) + ' ' + f(c2.y) + ' ' + f(e.x) + ' ' + f(e.y), front: false, end: e }); }
+  else C([1012.4, 590.9], [1086.2, 586.5], [1086.2, 609.9], false);
+  Ln([1086.2, 688.7], false);
+  /* the little squiggle, then on to the donate block where the page thread takes over */
+  const Q0 = segs[segs.length - 1].end;
+  const exitX = Math.min(cta.l - 30, hb.width - 40);
+  const J = pt(exitX, Math.min(hb.height - 8, Math.max(cta.t + 40, Q0.y + 110)));
+  const Q1 = pt(Q0.x + (J.x - Q0.x) * 0.45 - 8, Q0.y + Math.min(80, (J.y - Q0.y) * 0.55));
+  segs.push({ d: squiggle(Q0, Q1, 4, 6), front: false, end: Q1 });
+  segs.push({ d: ' C' + f(Q1.x - 10) + ' ' + f(Q1.y + 18) + ' ' + f(J.x) + ' ' + f(Math.max(Q1.y + 10, J.y - 40)) + ' ' + f(J.x) + ' ' + f(J.y), front: false, end: J });
+  const d = 'M0 ' + f(y0) + segs.map((g) => g.d).join('');
+  return { side: true, J, hb, rt: y0, d, L, segs: segs.map((g) => ({ d: g.d, front: g.front, end: g.end })), start: 'M0 ' + f(y0), y0 };
 }
 /* the sidebar leg lives in the sticky column, so it is rebuilt against the live position of the hero — it never slides off the dot */
 const sideSvg = $('sideT');
@@ -122,7 +196,7 @@ function sidePath() {
   const Y = nav.top - sb.top - SGAP, yv = hb.top + heroRt - sb.top;
   sideSvg.setAttribute('viewBox', '0 0 ' + f(sb.width) + ' ' + f(sb.height));
   /* attached while the menu rides up with the message; once the menu docks under the logo the leg lets go */
-  if (yv < Y - 2 || yv - S.y < RC * 2) return { d: '' };
+  if (yv - S.y < RC * 2) return { d: '' };
   /* one generous quarter circle from the drop into the run towards the message */
   const Rq = Math.max(RC, Math.min(yv - S.y - 16, sb.width + 2 - S.x)); /* the widest quarter circle the column allows */
   return { d: rounded([S, pt(S.x, yv, Rq), pt(sb.width + 2, yv)], RC) };
@@ -133,18 +207,54 @@ function updateSide() {
 }
 /* lift the message so the top of its frame sits level with the turn above the menu */
 function alignHero() {
-  const side = document.querySelector('.side'), h1 = document.querySelector('#hero .h1');
+  /* fit the six lines: the widest one fills the column, and the block stays clear of the top row and the donate block */
+  const hero = $('hero'), h1 = hero.querySelector('.h1');
   if (!h1) return;
-  const hero = $('hero');
-  hero.classList.add('measuring'); /* measure the lines where they will rest, not mid-reveal */
-  h1.style.marginBottom = '';
-  if (!side.offsetParent) { hero.classList.remove('measuring'); return; }
-  navProgress(true);
-  const nav = side.querySelector('.hlist').getBoundingClientRect();
-  const want = nav.top - SGAP; /* hero starts at the top of the page, so at scroll 0 its top is 0 */
-  const R0 = heroRoute(), mb = parseFloat(getComputedStyle(h1).marginBottom) || 0;
-  h1.style.marginBottom = Math.max(24, mb + (R0.rt - want)) + 'px';
+  hero.classList.add('measuring');
+  h1.style.setProperty('--hfs', '100px');
+  const lines = [...h1.querySelectorAll('.hli')];
+  const wide = Math.max(...lines.map((e) => e.getBoundingClientRect().width)) || 1;
+  const hr = hero.querySelector('.hr'), top = hero.querySelector('.hr-top');
+  const topRes = (top && top.offsetParent ? top.getBoundingClientRect().bottom - hr.getBoundingClientRect().top : parseFloat(getComputedStyle(hr).paddingTop)) + 28;
+  const big = h1.querySelector('.hbig-l') || h1, sub = h1.querySelector('.hsub');
+  const tall = big.getBoundingClientRect().height || 1;
+  const subH = sub && getComputedStyle(sub).position === 'static' ? sub.getBoundingClientRect().height + (parseFloat(getComputedStyle(sub).marginTop) || 0) : 0;
+  const mh = parseFloat(getComputedStyle(hr).minHeight), hrH = isNaN(mh) ? Math.max(560, window.innerHeight) : (mh || 1e5); /* no set height (phone): only the width decides */ /* the screen, not the overgrown test size */
+  const avail = hrH - topRes - (parseFloat(getComputedStyle(h1).marginBottom) || 0) - subH;
+  const fs = Math.max(28, Math.min(100 * h1.clientWidth / wide, 100 * avail / tall, 190));
+  h1.style.setProperty('--hfs', Math.floor(fs) + 'px');
   hero.classList.remove('measuring');
+}
+/* the giant lines drift apart on scroll; the woven thread bends with them so it stays threaded through the same letters */
+let HW = null, curOff = null;
+function warpD(d) {
+  if (!HW || !curOff) return d;
+  const B = HW.L, n = B.length, off = curOff, ss = (t) => t * t * (3 - 2 * t);
+  const dx = (y) => {
+    for (let i = 0; i < n; i++) {
+      if (y <= B[i].b) { if (!i || y >= B[i].t) return off[i]; const g = B[i].t - B[i - 1].b, t = Math.min(1, Math.max(0, (y - B[i - 1].b - g * 0.25) / Math.max(1, g * 0.5))); return off[i - 1] + (off[i] - off[i - 1]) * ss(t); }
+    }
+    return off[n - 1] * (1 - ss(Math.min(1, (y - B[n - 1].b) / HW.fade)));
+  };
+  /* every point moves with the line it sits on; control points ride with their own end of the curve, so no corner is ever bent in */
+  const sh = (x, y) => dx(y) * Math.min(1, Math.max(0, x / HW.ramp));
+  let px = 0, py = 0, out = '';
+  (d.match(/[MLCQ][^MLCQ]*/g) || []).forEach((c) => {
+    const k = c[0], v = c.slice(1).trim().split(/\s+/).map(Number);
+    const e = sh(v[v.length - 2], v[v.length - 1]), s0 = sh(px, py);
+    let r;
+    if (k === 'C') r = [v[0] + s0, v[1], v[2] + e, v[3], v[4] + e, v[5]];
+    else if (k === 'Q') r = [v[0] + (s0 + e) / 2, v[1], v[2] + e, v[3]];
+    else r = [v[0] + e, v[1]];
+    out += (out ? ' ' : '') + k + r.map(f).join(' ');
+    px = v[v.length - 2]; py = v[v.length - 1];
+  });
+  return out;
+}
+function applyWarp() {
+  if (!HW) return;
+  HW.back.setAttribute('d', warpD(HW.d));
+  HW.front.setAttribute('d', warpD(HW.done ? HW.fd : HW.d));
 }
 function drawHero(instant) {
   alignHero();
@@ -152,8 +262,27 @@ function drawHero(instant) {
   const back = $('htb'), front = $('htf');
   [back, front].forEach((s) => { s.innerHTML = ''; s.setAttribute('viewBox', '0 0 ' + f(R.hb.width) + ' ' + f(R.hb.height)); });
   const mk = (svg, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+  const pathB = mk(back, 'path', { class: 'ht-path', d: R.d });
   const path = mk(front, 'path', { class: 'ht-path', d: R.d });
+  /* lengths where the thread runs over the letters */
+  let fr = null;
+  if (R.segs) {
+    const probe = mk(back, 'path', { d: R.start }); let acc = R.start, prev = 0; fr = [];
+    R.segs.forEach((g) => { acc += g.d; probe.setAttribute('d', acc); const L1 = probe.getTotalLength(); if (g.front) fr.push([prev, L1]); prev = L1; });
+    probe.remove();
+  }
+  const frontDash = (upto) => { /* visible front stretches up to a drawn length */
+    if (!fr) return null; const a = [0]; let at = 0;
+    fr.forEach(([s0, s1]) => { const e = Math.min(s1, upto); if (e <= s0) return; a.push(s0 - at, e - s0); at = e; });
+    if (a.length < 2) return '0 ' + (upto + 1e5); a.push(1e5); return a.map(f).join(' ');
+  };
   const len = path.getTotalLength();
+  HW = null;
+  if (R.segs && R.L) {
+    let p = pt(0, R.y0), fd = '';
+    R.segs.forEach((g) => { if (g.front) fd += 'M' + f(p.x) + ' ' + f(p.y) + g.d; p = g.end; });
+    HW = { L: R.L, d: R.d, fd, back: pathB, front: path, done: false, ramp: Math.max(24, Math.min(...R.L.map((b) => b.l))), fade: (R.L[1] ? R.L[1].t - R.L[0].t : 80) * 0.6 };
+  }
   const head = mk(front, 'circle', { class: 'ht-head', r: 4 });
   let sp = null, slen = 0, shead = null;
   if (sideSvg) {
@@ -166,9 +295,10 @@ function drawHero(instant) {
     }
   }
   heroEnd = { x: R.J.x, y: R.J.y };
-  const finish = () => { head.style.opacity = 0; if (shead) shead.style.opacity = 0; if (sideLeg) { sideLeg.done = true; updateSide(); } if (!heroDone) { heroDone = true; build(); } };
-  if (instant || reduce) { finish(); return; }
-  path.style.strokeDasharray = len + ' ' + len; path.style.strokeDashoffset = len;
+  const finish = () => { if (HW) { HW.done = true; path.style.strokeDasharray = 'none'; applyWarp(); } head.style.opacity = 0; if (shead) shead.style.opacity = 0; if (sideLeg) { sideLeg.done = true; updateSide(); } if (!heroDone) { heroDone = true; build(); } };
+  if (instant || reduce) { if (fr) path.style.strokeDasharray = frontDash(len + 1); finish(); return; }
+  if (fr) { path.style.strokeDasharray = frontDash(0); path.style.strokeDashoffset = 0; } else { path.style.strokeDasharray = len + ' ' + len; path.style.strokeDashoffset = len; }
+  pathB.style.strokeDasharray = len + ' ' + len; pathB.style.strokeDashoffset = len;
   if (sp) { sp.style.strokeDasharray = slen + ' ' + slen; sp.style.strokeDashoffset = slen; }
   const total = slen + len, t0 = performance.now(), dur = total / 2.25; /* three times quicker */
   /* speeds up into the loops, then eases off smoothly on the way out — same speed at the hand-over, no jolt */
@@ -182,9 +312,9 @@ function drawHero(instant) {
       const a = Math.min(slen, at); sp.style.strokeDashoffset = slen - a;
       if (at < slen) { const q = sp.getPointAtLength(a); shead.setAttribute('cx', q.x); shead.setAttribute('cy', q.y); shead.style.opacity = 1; } else shead.style.opacity = 0;
     }
-    const b = Math.max(0, at - slen); path.style.strokeDashoffset = len - b;
+    const b = Math.max(0, at - slen); pathB.style.strokeDashoffset = len - b; if (fr) path.style.strokeDasharray = frontDash(b); else path.style.strokeDashoffset = len - b;
     if (at > slen) { const q = path.getPointAtLength(b); head.setAttribute('cx', q.x); head.setAttribute('cy', q.y); head.style.opacity = 1; }
-    if (k < 1) requestAnimationFrame(step); else { path.style.strokeDasharray = 'none'; if (sp) sp.style.strokeDasharray = 'none'; finish(); }
+    if (k < 1) requestAnimationFrame(step); else { path.style.strokeDasharray = fr ? frontDash(len + 1) : 'none'; pathB.style.strokeDasharray = 'none'; if (sp) sp.style.strokeDasharray = 'none'; finish(); }
   };
   requestAnimationFrame(step);
 }
@@ -545,6 +675,11 @@ $('dlgf').addEventListener('submit', (e) => {
 });
 ['f-name', 'f-tel', 'f-mail'].forEach((id) => $(id).addEventListener('input', () => { $('ferr').hidden = true; }));
 
+/* the giant lines slide apart as the page scrolls: odd lines left, even lines right */
+const hlis = [...document.querySelectorAll('#hero .hli')];
+let dq = false;
+const drift = () => { dq = false; const y = Math.min(window.scrollY, window.innerHeight * 1.3); curOff = hlis.map((_, i) => (i % 2 ? 1 : -1) * y * 0.09); hlis.forEach((e, i) => { e.style.transform = y > 0 ? 'translateX(' + f(curOff[i]) + 'px)' : ''; }); applyWarp(); };
+if (!reduce) addEventListener('scroll', () => { if (!dq) { dq = true; requestAnimationFrame(drift); } }, { passive: true });
 /* sequence: loader → headline → hero thread → scroll thread */
 let rt;
 new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (heroDone) { drawHero(true); build(); } else alignHero(); }, 160); }).observe(root);
@@ -558,22 +693,27 @@ Promise.all([runLoader(), fontsReady]).then(() => {
 });
 }
 
-/* ---- phone: page dots under sideways card rows ---- */
-document.querySelectorAll('.pdots[data-dots-for]').forEach((dots) => {
-  const row = document.querySelector(dots.dataset.dotsFor);
+/* ---- phone: counter, bars and arrows under sideways card rows (same controls as the stories slider) ---- */
+document.querySelectorAll('.rc[data-ctrl-for]').forEach((ctl) => {
+  const row = document.querySelector(ctl.dataset.ctrlFor);
   if (!row) return;
   const pages = [...row.children].filter((c) => c.matches('.off-pg, .scard, .pol'));
-  dots.innerHTML = pages.map((_, i) => '<button type="button" role="tab" aria-label="' + (i + 1) + ' з ' + pages.length + '"></button>').join('');
-  const btns = [...dots.children];
+  const n = pages.length, pad = (k) => String(k).padStart(2, '0');
+  ctl.querySelector('.rc-t').textContent = pad(n);
+  const bars = ctl.querySelector('.sl-bars');
+  bars.innerHTML = pages.map((_, i) => '<button type="button" aria-label="' + (i + 1) + ' з ' + n + '" data-rgo="' + i + '"></button>').join('');
+  const btns = [...bars.children], cnt = ctl.querySelector('.rc-n');
   const left = (el) => el.offsetLeft - pages[0].offsetLeft;
   const cur = () => {
-    if (row.scrollLeft >= row.scrollWidth - row.clientWidth - 2) return pages.length - 1;
+    if (row.scrollLeft >= row.scrollWidth - row.clientWidth - 2) return n - 1;
     let k = 0, best = Infinity;
     pages.forEach((p, i) => { const dd = Math.abs(left(p) - row.scrollLeft); if (dd < best) { best = dd; k = i; } });
     return k;
   };
-  const mark = () => { const k = cur(); btns.forEach((b, i) => b.setAttribute('aria-selected', i === k ? 'true' : 'false')); };
-  btns.forEach((b, i) => b.addEventListener('click', () => row.scrollTo({ left: left(pages[i]), behavior: 'smooth' })));
+  const mark = () => { const k = cur(); cnt.textContent = pad(k + 1); btns.forEach((b, i) => b.classList.toggle('on', i === k)); };
+  const go = (k) => row.scrollTo({ left: left(pages[(k + n) % n]), behavior: 'smooth' });
+  btns.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  ctl.querySelectorAll('[data-rstep]').forEach((b) => b.addEventListener('click', () => go(cur() + (+b.dataset.rstep))));
   let q = false; row.addEventListener('scroll', () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; mark(); }); }, { passive: true });
   addEventListener('resize', mark); mark();
 });

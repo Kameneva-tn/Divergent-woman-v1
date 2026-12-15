@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html class="ld-on" lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Інша Жінка — головна</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Ysabeau+Office:wght@300;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500&family=Ysabeau+Office:wght@300;900&display=swap">
 <style>
 /* VOICE: сильна і мʼяка; IDEA: одна червона нитка веде від крапки знака до дії; PICTURE: знак, що малює себе, і нитка, вплетена в заголовок; COLOUR: графіт/чорний, #F5F5F5, червона «Помада»; TYPE: Inter + JetBrains Mono + Ysabeau Office; LAYOUT: MECHA-hero, чергування темних і світлих секцій */
 :root{--red:#FB0011;--ru:#D4000F;--g:#262626;--lt:#F5F5F5;--tw:2.2px;--ep:cubic-bezier(.16,1,.3,1);--ei:cubic-bezier(.4,0,.2,1)}
@@ -49,9 +49,18 @@ html[data-moving] .thread-ring{opacity:0!important}
 [data-reach].reached{opacity:1;transform:none;filter:none}
 
 /* loader */
-.loader{position:fixed;inset:0;z-index:1100;background:#000;display:grid;place-items:center;transition:transform .9s var(--ep)}
-.loader.out{transform:translateY(-100%)}
-.loader svg{width:min(150px,34vw);height:auto;overflow:visible}
+.loader{position:fixed;inset:0;z-index:1100;background:#000;display:grid;place-items:center;transition:background-color 1s var(--ep)}
+.loader.out{background-color:rgba(0,0,0,0);pointer-events:none}
+.loader .ld-logo{width:min(440px,78vw);height:auto;overflow:visible;transform-origin:0 0;transition:transform .9s var(--ep)}
+.loader.fly .ld-logo{transition:transform 1.05s cubic-bezier(.76,0,.2,1)}
+.ld-fill,.ld-txt{fill:#F5F5F5;opacity:0;transition:opacity .45s var(--ep),transform .55s var(--ep)}
+.ld-txt{transform-box:fill-box;transform:translateY(22%)}
+.loader.txt .ld-txt,.loader.txt .ld-fill{opacity:1;transform:none}
+.loader.txt .ld-path{opacity:0!important;transition:opacity .45s}
+.loader .ld-cap{transition:opacity .4s}
+.loader.fly .ld-cap{opacity:0}
+.loader.fly .ld-fill,.loader.fly .ld-txt{transition:fill .6s .45s var(--ep),opacity .6s,transform .7s;transition-delay:.45s!important}
+.ld-on .side-logo .logo-svg,.ld-on .bar .logo-svg{opacity:0}
 .ld-path{fill:none;stroke:var(--red);stroke-width:var(--tw);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0}
 .ld-dot{fill:var(--red);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .ld-dot.on{transform:scale(1)}
@@ -133,6 +142,14 @@ html[data-moving] .thread-ring{opacity:0!important}
 .ph-note{position:absolute;right:40px;top:104px;text-align:right;color:#BDBDBD;margin:0;max-width:280px}
 .h1{position:relative;z-index:4;max-width:calc(100% - 320px - 60px);padding-left:84px;font-weight:700;font-size:clamp(20px,2.1vw,30px);line-height:1.16;letter-spacing:.005em;text-transform:uppercase;margin:auto 48px 64px 0}
 .hl-acc{color:var(--red)}
+/* hero: the message itself is the picture — giant lines, fitted to the screen by script (--hfs) */
+.h1.hbig{max-width:none;padding-left:0;margin:auto 40px 210px 0;font-weight:800;font-size:var(--hfs,96px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;color:var(--lt)}
+.hbig .hl-acc{color:var(--red)}
+.hbig .hli{white-space:nowrap;will-change:transform}
+.hbig-l{display:block}
+.hsub{display:flex;align-items:center;gap:10px;margin:0 0 28px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(13px,1.05vw,16px);font-weight:400;line-height:1.45;letter-spacing:0;text-transform:uppercase}
+.hsub-ico{width:1.5em;height:1.5em;flex:none}
+.hero.measuring .hbig .hli{transform:none!important}
 .hl1{display:block}
 .hli{display:inline-block}
 .hero .rv{opacity:0;filter:blur(10px);transform:translateY(20%);transition:opacity .76s var(--ep),filter .76s var(--ep),transform .76s var(--ep)}
@@ -177,6 +194,8 @@ html[data-moving] .thread-ring{opacity:0!important}
 .facts li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid #2E2E2E}
 .facts li::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);transform:translateY(-1px)}
 .who .lead{color:#D9D9D9}
+/* with the sidebar on, the column gets too narrow for two columns below ~1280: stack the quote over the text */
+@media (min-width:861px) and (max-width:1280px){.who{grid-template-columns:minmax(0,1fr);gap:56px;align-items:start}.who>*{max-width:720px}}
 
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--g);border-left:1px solid #D9D9D9}
 .dcard{position:relative;display:flex;flex-direction:column;gap:32px;min-height:300px;padding:32px;border-right:1px solid #D9D9D9;border-bottom:1px solid #D9D9D9;text-decoration:none;color:var(--g);transition:background .25s,color .25s,opacity .42s var(--ei),transform .76s var(--ep),filter .42s var(--ei)}
@@ -218,9 +237,12 @@ html[data-moving] .thread-ring{opacity:0!important}
 @media (prefers-reduced-motion:reduce){.mlabel{opacity:1;transform:none}}
 .nl line,.nl path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ei)}
 .nl.on line,.nl.on path{stroke-dashoffset:0}
-.pdots{display:none}
-.pdots button{width:8px;height:8px;padding:0;border:1px solid #262626;border-radius:50%;background:transparent;cursor:pointer;transition:background .2s,width .25s var(--ei),border-radius .25s}
-.pdots button[aria-selected="true"]{width:24px;border-radius:4px;background:#262626}
+.sl-ctrl.rc{display:none}
+.rc .sl-count{color:#6B6B6B}
+.rc .sl-bars button::before{background:#CFCFCF}
+.rc .sl-bars button.on::before{background:#262626}
+.rc .arr{background:#fff;color:#262626}
+.rc .arr:hover{background:#262626;color:var(--lt)}
 .offices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:96px;border-top:1px solid var(--g)}
 .off{position:relative;min-width:0;background:#F5F5F5;display:flex;flex-direction:column;gap:6px;min-height:230px;padding:20px 20px 32px;border-left:1px solid #BDBDBD;border-bottom:1px solid #BDBDBD;text-decoration:none;color:var(--g);transition:background .2s,opacity .42s var(--ei),transform .76s var(--ep),filter .42s var(--ei)}
 .off:nth-child(4n){border-right:1px solid #BDBDBD}
@@ -423,6 +445,7 @@ fieldset.fld{border:0;margin:0;padding:0}
 .hr-top{padding-right:20px}
 .boxnav,.ph-note,.hr-act{display:none}
 .h1{margin:auto 20px 190px 0;font-size:20px}
+.h1.hbig{margin:44px 30px auto 0;padding-bottom:188px}.hsub{margin:0 0 16px;font-size:12px}
 .hr>.redblock{width:100%;height:150px}
 .cue{margin:56px 20px 0 0}
 .hr-left{padding-bottom:28px}
@@ -472,7 +495,7 @@ fieldset.fld{border:0;margin:0;padding:0}
   .offices{border-top:0}.off-pg{flex:0 0 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));scroll-snap-align:start}
   .off-pg>.off:nth-child(-n+2){border-top:1px solid var(--g)}.off-pg>.off:nth-child(2n){border-right:1px solid #BDBDBD}
   .sl-view{touch-action:pan-y}
-  .pdots{display:flex;gap:10px;margin-top:20px}
+  .sl-ctrl.rc{display:flex;margin-top:24px}
 }
 
 /* ---- phone: directions show the name, the rest opens on tap ---- */
@@ -506,11 +529,14 @@ fieldset.fld{border:0;margin:0;padding:0}
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
-  <svg viewBox="-10 -10 240 351">
-    <path class="ld-path" d="@@SIGN_BODY@@"></path>
-    <path class="ld-path" d="@@SIGN_KNOT@@"></path>
-    <circle class="ld-dot" id="lddot" cx="205.9" cy="62.3" r="13.9"></circle>
-    <circle class="ld-pen" id="ldpen" r="5"></circle>
+  <svg class="ld-logo" id="ldlogo" viewBox="0 0 600 369">
+    @@LD_LOGO@@
+    <g transform="scale(1.1148)">
+      <path class="ld-path" d="@@SIGN_BODY@@"></path>
+      <path class="ld-path" d="@@SIGN_KNOT@@"></path>
+      <circle class="ld-pen" id="ldpen" r="5"></circle>
+    </g>
+    <circle class="ld-dot" id="lddot" cx="229.5" cy="69.5" r="15.5"></circle>
   </svg>
   <p class="ld-cap mono">Інша Жінка · Divergent Woman</p>
 </div>
@@ -555,12 +581,10 @@ fieldset.fld{border:0;margin:0;padding:0}
   <svg class="ht-layer ht-back" id="htb" aria-hidden="true"></svg>
   <svg class="ht-layer ht-front" id="htf" aria-hidden="true"></svg>
   <div class="hr">
-    <div class="slides" id="slides" aria-hidden="true"><img src="img/hero.jpg" alt="" class="on"></div>
-    <div class="scrim" aria-hidden="true"></div>
     <div class="hr-top z rv">
       <div class="hr-act"><span class="lang mono"><button class="lang-sw" type="button" data-lang-sw aria-label="Switch to English" lang="en">Eng</button></span><a class="btn btn-red btn-sm" href="#support">Підтримати</a></div>
     </div>
-    <h1 class="h1"><span class="hl1 rv"><span class="hli">Заснована жінками.</span></span><span class="hl1 rv" style="transition-delay:.08s"><span class="hli">Працюємо для жінок.</span></span><span class="hl1 hl-acc rv" style="transition-delay:.16s"><span class="hli">Від України до всього світ<span id="lpZ">у</span>.</span></span></h1>
+    <h1 class="h1 hbig" id="hbig" aria-label="Заснована жінками. Працюємо для жінок. Від України до всього світу."><span class="hsub hl-acc rv" aria-hidden="true"><svg class="hsub-ico" viewBox="0 0 40 40" aria-hidden="true"><use href="#r-soft" width="40" height="40" fill="currentColor"></use></svg><span>Від України до всього світ<span id="lpZ">у</span>.</span></span><span class="hbig-l"><span class="hl1 rv" aria-hidden="true"><span class="hli">Заснована</span></span><span class="hl1 rv" style="transition-delay:0.09s" aria-hidden="true"><span class="hli">жінками.</span></span><span class="hl1 rv" style="transition-delay:0.18s" aria-hidden="true"><span class="hli">Працюємо</span></span><span class="hl1 rv" style="transition-delay:0.27s" aria-hidden="true"><span class="hli">для жінок.</span></span></span></h1>
     <a class="redblock rv" id="heroCta" href="#support" data-cursor="Донат"><span class="rb-top"><span class="mono">Донат · WayForPay</span><svg class="rb-ico" viewBox="0 0 40 40" aria-hidden="true"><use href="#r-soft" width="40" height="40" fill="currentColor"></use></svg></span><span class="rb-t">Підтримати</span></a>
   </div>
 </header>
@@ -573,7 +597,7 @@ fieldset.fld{border:0;margin:0;padding:0}
     <div class="stats" style="position:relative"><span class="t" data-t="3" style="right:0;top:-30px"></span><span class="t gR" data-t="4" style="top:-30px"></span>
       @@STAT_CARDS@@
     </div>
-    <div class="pdots" data-dots-for=".stats" role="tablist" aria-label="Картки цифр"></div>
+    <div class="sl-ctrl rc" data-ctrl-for=".stats" aria-label="Картки цифр"><span class="mono sl-count"><span class="rc-n">01</span> / <span class="rc-t">01</span></span><div class="sl-bars"></div><div class="sl-arrows"><button class="arr" type="button" aria-label="Назад" data-rstep="-1"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg></button><button class="arr" type="button" aria-label="Далі" data-rstep="1"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></button></div></div>
   </div>
 </section>
 
@@ -640,7 +664,7 @@ fieldset.fld{border:0;margin:0;padding:0}
       
       @@OFFICES@@
     </div>
-    <div class="pdots" data-dots-for=".offices" role="tablist" aria-label="Сторінки представництв"></div>
+    <div class="sl-ctrl rc" data-ctrl-for=".offices" aria-label="Сторінки представництв"><span class="mono sl-count"><span class="rc-n">01</span> / <span class="rc-t">01</span></span><div class="sl-bars"></div><div class="sl-arrows"><button class="arr" type="button" aria-label="Назад" data-rstep="-1"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg></button><button class="arr" type="button" aria-label="Далі" data-rstep="1"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></button></div></div>
     <div class="bars" style="position:relative"><span class="t gR" data-t="17" style="bottom:-24px"></span></div>
   </div>
 </section>

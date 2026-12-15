@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html class="ld-on" lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Інша Жінка — головна</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Ysabeau+Office:wght@300;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500&family=Ysabeau+Office:wght@300;900&display=swap">
 <style>
 /* VOICE: сильна і мʼяка; IDEA: одна червона нитка веде від крапки знака до дії; PICTURE: знак, що малює себе, і нитка, вплетена в заголовок; COLOUR: графіт/чорний, #F5F5F5, червона «Помада»; TYPE: Inter + JetBrains Mono + Ysabeau Office; LAYOUT: MECHA-hero, чергування темних і світлих секцій */
 :root{--red:#FB0011;--ru:#D4000F;--g:#262626;--lt:#F5F5F5;--tw:2.2px;--ep:cubic-bezier(.16,1,.3,1);--ei:cubic-bezier(.4,0,.2,1)}
@@ -49,9 +49,18 @@ html[data-moving] .thread-ring{opacity:0!important}
 [data-reach].reached{opacity:1;transform:none;filter:none}
 
 /* loader */
-.loader{position:fixed;inset:0;z-index:1100;background:#000;display:grid;place-items:center;transition:transform .9s var(--ep)}
-.loader.out{transform:translateY(-100%)}
-.loader svg{width:min(150px,34vw);height:auto;overflow:visible}
+.loader{position:fixed;inset:0;z-index:1100;background:#000;display:grid;place-items:center;transition:background-color 1s var(--ep)}
+.loader.out{background-color:rgba(0,0,0,0);pointer-events:none}
+.loader .ld-logo{width:min(440px,78vw);height:auto;overflow:visible;transform-origin:0 0;transition:transform .9s var(--ep)}
+.loader.fly .ld-logo{transition:transform 1.05s cubic-bezier(.76,0,.2,1)}
+.ld-fill,.ld-txt{fill:#F5F5F5;opacity:0;transition:opacity .45s var(--ep),transform .55s var(--ep)}
+.ld-txt{transform-box:fill-box;transform:translateY(22%)}
+.loader.txt .ld-txt,.loader.txt .ld-fill{opacity:1;transform:none}
+.loader.txt .ld-path{opacity:0!important;transition:opacity .45s}
+.loader .ld-cap{transition:opacity .4s}
+.loader.fly .ld-cap{opacity:0}
+.loader.fly .ld-fill,.loader.fly .ld-txt{transition:fill .6s .45s var(--ep),opacity .6s,transform .7s;transition-delay:.45s!important}
+.ld-on .side-logo .logo-svg,.ld-on .bar .logo-svg{opacity:0}
 .ld-path{fill:none;stroke:var(--red);stroke-width:var(--tw);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0}
 .ld-dot{fill:var(--red);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .ld-dot.on{transform:scale(1)}
@@ -133,6 +142,14 @@ html[data-moving] .thread-ring{opacity:0!important}
 .ph-note{position:absolute;right:40px;top:104px;text-align:right;color:#BDBDBD;margin:0;max-width:280px}
 .h1{position:relative;z-index:4;max-width:calc(100% - 320px - 60px);padding-left:84px;font-weight:700;font-size:clamp(20px,2.1vw,30px);line-height:1.16;letter-spacing:.005em;text-transform:uppercase;margin:auto 48px 64px 0}
 .hl-acc{color:var(--red)}
+/* hero: the message itself is the picture — giant lines, fitted to the screen by script (--hfs) */
+.h1.hbig{max-width:none;padding-left:0;margin:auto 40px 210px 0;font-weight:800;font-size:var(--hfs,96px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;color:var(--lt)}
+.hbig .hl-acc{color:var(--red)}
+.hbig .hli{white-space:nowrap;will-change:transform}
+.hbig-l{display:block}
+.hsub{display:flex;align-items:center;gap:10px;margin:0 0 28px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(13px,1.05vw,16px);font-weight:400;line-height:1.45;letter-spacing:0;text-transform:uppercase}
+.hsub-ico{width:1.5em;height:1.5em;flex:none}
+.hero.measuring .hbig .hli{transform:none!important}
 .hl1{display:block}
 .hli{display:inline-block}
 .hero .rv{opacity:0;filter:blur(10px);transform:translateY(20%);transition:opacity .76s var(--ep),filter .76s var(--ep),transform .76s var(--ep)}
@@ -177,6 +194,8 @@ html[data-moving] .thread-ring{opacity:0!important}
 .facts li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid #2E2E2E}
 .facts li::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);transform:translateY(-1px)}
 .who .lead{color:#D9D9D9}
+/* with the sidebar on, the column gets too narrow for two columns below ~1280: stack the quote over the text */
+@media (min-width:861px) and (max-width:1280px){.who{grid-template-columns:minmax(0,1fr);gap:56px;align-items:start}.who>*{max-width:720px}}
 
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--g);border-left:1px solid #D9D9D9}
 .dcard{position:relative;display:flex;flex-direction:column;gap:32px;min-height:300px;padding:32px;border-right:1px solid #D9D9D9;border-bottom:1px solid #D9D9D9;text-decoration:none;color:var(--g);transition:background .25s,color .25s,opacity .42s var(--ei),transform .76s var(--ep),filter .42s var(--ei)}
@@ -218,9 +237,12 @@ html[data-moving] .thread-ring{opacity:0!important}
 @media (prefers-reduced-motion:reduce){.mlabel{opacity:1;transform:none}}
 .nl line,.nl path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ei)}
 .nl.on line,.nl.on path{stroke-dashoffset:0}
-.pdots{display:none}
-.pdots button{width:8px;height:8px;padding:0;border:1px solid #262626;border-radius:50%;background:transparent;cursor:pointer;transition:background .2s,width .25s var(--ei),border-radius .25s}
-.pdots button[aria-selected="true"]{width:24px;border-radius:4px;background:#262626}
+.sl-ctrl.rc{display:none}
+.rc .sl-count{color:#6B6B6B}
+.rc .sl-bars button::before{background:#CFCFCF}
+.rc .sl-bars button.on::before{background:#262626}
+.rc .arr{background:#fff;color:#262626}
+.rc .arr:hover{background:#262626;color:var(--lt)}
 .offices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:96px;border-top:1px solid var(--g)}
 .off{position:relative;min-width:0;background:#F5F5F5;display:flex;flex-direction:column;gap:6px;min-height:230px;padding:20px 20px 32px;border-left:1px solid #BDBDBD;border-bottom:1px solid #BDBDBD;text-decoration:none;color:var(--g);transition:background .2s,opacity .42s var(--ei),transform .76s var(--ep),filter .42s var(--ei)}
 .off:nth-child(4n){border-right:1px solid #BDBDBD}
@@ -423,6 +445,7 @@ fieldset.fld{border:0;margin:0;padding:0}
 .hr-top{padding-right:20px}
 .boxnav,.ph-note,.hr-act{display:none}
 .h1{margin:auto 20px 190px 0;font-size:20px}
+.h1.hbig{margin:44px 30px auto 0;padding-bottom:188px}.hsub{margin:0 0 16px;font-size:12px}
 .hr>.redblock{width:100%;height:150px}
 .cue{margin:56px 20px 0 0}
 .hr-left{padding-bottom:28px}
@@ -472,7 +495,7 @@ fieldset.fld{border:0;margin:0;padding:0}
   .offices{border-top:0}.off-pg{flex:0 0 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));scroll-snap-align:start}
   .off-pg>.off:nth-child(-n+2){border-top:1px solid var(--g)}.off-pg>.off:nth-child(2n){border-right:1px solid #BDBDBD}
   .sl-view{touch-action:pan-y}
-  .pdots{display:flex;gap:10px;margin-top:20px}
+  .sl-ctrl.rc{display:flex;margin-top:24px}
 }
 
 /* ---- phone: directions show the name, the rest opens on tap ---- */
@@ -506,11 +529,14 @@ fieldset.fld{border:0;margin:0;padding:0}
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
-  <svg viewBox="-10 -10 240 351">
-    <path class="ld-path" d="M33.3242 117.612C52.4684 139.9 80.8548 154.019 112.54 154.019C137.355 154.018 160.144 145.356 178.058 130.895V331L0 221.563L33.3242 117.612Z"></path>
-    <path class="ld-path" d="M178.079 64.1348C178.072 64.129 178.065 64.123 178.058 64.1172V73.6758C170.845 69.6999 157.151 64.2207 146.991 64.2207C134.292 64.2208 129.16 70.9629 115.007 70.9629C100.854 70.9629 93.5434 61.6281 76.4375 61.6279C59.3316 61.6279 53.6124 64.9129 48.4385 66.2959L54.918 48.2344L69.9658 0H178.079V64.1348Z"></path>
-    <circle class="ld-dot" id="lddot" cx="205.9" cy="62.3" r="13.9"></circle>
-    <circle class="ld-pen" id="ldpen" r="5"></circle>
+  <svg class="ld-logo" id="ldlogo" viewBox="0 0 600 369">
+    <path class="ld-fill" d="M37.1504 131.116C58.4925 155.962 90.1384 171.7 125.461 171.7C153.124 171.7 178.531 162.046 198.5 145.926V369L0 247L37.1504 131.116ZM198.524 71.498C198.516 71.4915 198.508 71.4851 198.5 71.4785V82.1338C190.46 77.7016 175.194 71.5939 163.868 71.5938C149.71 71.5938 143.989 79.1094 128.211 79.1094C112.433 79.1093 104.284 68.7033 85.2139 68.7031C66.1438 68.7031 59.768 72.3646 54 73.9062L61.2314 53.7461L78 0H198.524V71.498Z"></path><path class="ld-txt" style="transition-delay:120ms" d="M554.039 275.6C548.972 275.6 544.972 273.8 542.039 270.2C539.105 266.467 537.705 261.133 537.839 254.2L538.639 216.4C538.772 212.267 538.305 208.933 537.239 206.4C536.305 203.733 534.905 201.8 533.039 200.6C531.172 199.267 528.905 198.6 526.239 198.6C523.439 198.6 520.439 199.267 517.239 200.6C514.039 201.933 511.239 204 508.839 206.8C506.572 209.6 505.172 213.2 504.639 217.6L491.439 216.2C492.105 212.333 493.572 208.8 495.839 205.6C498.105 202.4 500.972 199.667 504.439 197.4C507.905 195 511.705 193.2 515.839 192C519.972 190.667 524.172 190 528.439 190C536.439 190 542.305 192.267 546.039 196.8C549.905 201.2 551.772 207.2 551.639 214.8L551.239 256.8C551.239 259.733 551.705 262 552.639 263.6C553.705 265.2 555.172 266 557.039 266C558.505 266 559.972 265.667 561.439 265C562.905 264.333 564.172 263.333 565.239 262L569.839 268.4C568.105 270.533 565.839 272.267 563.039 273.6C560.239 274.933 557.239 275.6 554.039 275.6ZM509.839 275.6C503.839 275.6 498.972 273.933 495.239 270.6C491.505 267.133 489.639 262.667 489.639 257.2C489.639 254 490.305 251 491.639 248.2C492.972 245.4 495.239 242.933 498.439 240.8C501.772 238.533 506.372 236.6 512.239 235L545.439 226L546.439 233.2L515.639 242.8C510.572 244.4 507.172 246.267 505.439 248.4C503.839 250.533 503.039 252.8 503.039 255.2C503.039 258.533 504.172 261.067 506.439 262.8C508.705 264.4 511.439 265.2 514.639 265.2C518.639 265.2 523.039 263.933 527.839 261.4C532.639 258.733 537.972 255.333 543.839 251.2L546.039 256C540.305 261.467 534.439 266.133 528.439 270C522.439 273.733 516.239 275.6 509.839 275.6Z"></path><path class="ld-txt" style="transition-delay:175ms" d="M478.228 274.402L434.428 231.202L477.228 191.602H494.828L444.028 235.002V225.602L496.228 274.402H478.228ZM422.228 274.402V191.602H435.628V274.402H422.228Z"></path><path class="ld-txt" style="transition-delay:230ms" d="M395.721 274.402V191.602H409.121V274.402H395.721ZM336.321 274.402V191.602H349.721V274.402H336.321ZM342.721 238.002V227.802H402.721V238.002H342.721Z"></path><path class="ld-txt" style="transition-delay:285ms" d="M305.968 274.398V192.598L319.568 190.398V274.398H305.968Z"></path><path class="ld-txt" style="transition-delay:340ms" d="M285.624 274.402L246.424 232.202L284.024 191.602H301.224L255.424 236.002V226.602L303.224 274.402H285.624ZM179.024 274.402L226.824 226.602V236.002L181.024 191.602H198.424L235.824 232.202L196.624 274.402H179.024ZM234.624 274.402V191.602H247.624V274.402H234.624Z"></path><path class="ld-txt" style="transition-delay:395ms" d="M571.712 187.802C563.712 187.802 558.112 185.268 554.912 180.202C551.712 175.002 550.045 167.802 549.912 158.602L549.712 129.202C549.845 127.202 549.712 125.268 549.312 123.402C549.045 121.402 548.445 119.668 547.512 118.202C546.578 116.735 544.978 116.002 542.712 116.002C540.845 116.002 539.112 116.602 537.512 117.802C535.912 118.868 534.578 120.468 533.512 122.602C532.445 124.735 531.645 127.202 531.112 130.002L501.312 127.002C502.245 121.935 504.245 117.535 507.312 113.802C510.378 110.068 514.112 106.935 518.512 104.402C523.045 101.868 527.912 99.9349 533.112 98.6016C538.312 97.2682 543.512 96.6016 548.712 96.6016C560.178 96.6016 568.512 99.0682 573.712 104.002C578.912 108.802 581.445 115.402 581.312 123.802V162.002C581.312 163.602 581.645 164.935 582.312 166.002C582.978 166.935 583.912 167.402 585.112 167.402C586.178 167.402 587.178 167.268 588.112 167.002C589.178 166.735 590.312 166.402 591.512 166.002L596.912 178.602C594.112 181.135 590.512 183.268 586.112 185.002C581.845 186.868 577.045 187.802 571.712 187.802ZM525.112 187.802C517.112 187.802 510.778 185.802 506.112 181.802C501.578 177.668 499.312 172.135 499.312 165.202C499.312 160.002 500.512 155.802 502.912 152.602C505.312 149.402 508.712 146.868 513.112 145.002C517.645 143.002 522.845 141.202 528.712 139.602L561.712 130.802L562.512 144.202L539.312 152.602C537.045 153.402 535.178 154.535 533.712 156.002C532.245 157.335 531.512 159.002 531.512 161.002C531.512 162.868 532.112 164.335 533.312 165.402C534.512 166.335 536.245 166.802 538.512 166.802C540.912 166.802 543.645 166.135 546.712 164.802C549.778 163.335 552.978 161.602 556.312 159.602L559.712 169.802C554.112 175.935 548.445 180.468 542.712 183.402C537.112 186.335 531.245 187.802 525.112 187.802Z"></path><path class="ld-txt" style="transition-delay:450ms" d="M374.341 185.002V162.202H426.741V185.002H374.341ZM355.541 185.002V99.6016H389.341V185.002H355.541ZM462.541 185.002V99.6016H496.141V185.002H462.541ZM427.541 185.002V162.202H479.941V185.002H427.541ZM408.941 185.002V99.6016H442.741V185.002H408.941Z"></path><path class="ld-txt" style="transition-delay:505ms" d="M313.208 185.002V99.6016H348.608V185.002H313.208ZM256.408 185.002V99.6016H291.808V185.002H256.408ZM274.008 153.802V130.202H330.008V153.802H274.008Z"></path><path class="ld-txt" style="transition-delay:560ms" d="M247.424 185.001H211.624V134.776C222.423 126.549 236.898 110.976 247.424 98.8242V185.001Z"></path>
+    <g transform="scale(1.1148)">
+      <path class="ld-path" d="M33.3242 117.612C52.4684 139.9 80.8548 154.019 112.54 154.019C137.355 154.018 160.144 145.356 178.058 130.895V331L0 221.563L33.3242 117.612Z"></path>
+      <path class="ld-path" d="M178.079 64.1348C178.072 64.129 178.065 64.123 178.058 64.1172V73.6758C170.845 69.6999 157.151 64.2207 146.991 64.2207C134.292 64.2208 129.16 70.9629 115.007 70.9629C100.854 70.9629 93.5434 61.6281 76.4375 61.6279C59.3316 61.6279 53.6124 64.9129 48.4385 66.2959L54.918 48.2344L69.9658 0H178.079V64.1348Z"></path>
+      <circle class="ld-pen" id="ldpen" r="5"></circle>
+    </g>
+    <circle class="ld-dot" id="lddot" cx="229.5" cy="69.5" r="15.5"></circle>
   </svg>
   <p class="ld-cap mono">Інша Жінка · Divergent Woman</p>
 </div>
@@ -555,12 +581,10 @@ fieldset.fld{border:0;margin:0;padding:0}
   <svg class="ht-layer ht-back" id="htb" aria-hidden="true"></svg>
   <svg class="ht-layer ht-front" id="htf" aria-hidden="true"></svg>
   <div class="hr">
-    <div class="slides" id="slides" aria-hidden="true"><img src="img/hero.jpg" alt="" class="on"></div>
-    <div class="scrim" aria-hidden="true"></div>
     <div class="hr-top z rv">
       <div class="hr-act"><span class="lang mono"><button class="lang-sw" type="button" data-lang-sw aria-label="Switch to English" lang="en">Eng</button></span><a class="btn btn-red btn-sm" href="#support">Підтримати</a></div>
     </div>
-    <h1 class="h1"><span class="hl1 rv"><span class="hli">Заснована жінками.</span></span><span class="hl1 rv" style="transition-delay:.08s"><span class="hli">Працюємо для жінок.</span></span><span class="hl1 hl-acc rv" style="transition-delay:.16s"><span class="hli">Від України до всього світ<span id="lpZ">у</span>.</span></span></h1>
+    <h1 class="h1 hbig" id="hbig" aria-label="Заснована жінками. Працюємо для жінок. Від України до всього світу."><span class="hsub hl-acc rv" aria-hidden="true"><svg class="hsub-ico" viewBox="0 0 40 40" aria-hidden="true"><use href="#r-soft" width="40" height="40" fill="currentColor"></use></svg><span>Від України до всього світ<span id="lpZ">у</span>.</span></span><span class="hbig-l"><span class="hl1 rv" aria-hidden="true"><span class="hli">Заснована</span></span><span class="hl1 rv" style="transition-delay:0.09s" aria-hidden="true"><span class="hli">жінками.</span></span><span class="hl1 rv" style="transition-delay:0.18s" aria-hidden="true"><span class="hli">Працюємо</span></span><span class="hl1 rv" style="transition-delay:0.27s" aria-hidden="true"><span class="hli">для жінок.</span></span></span></h1>
     <a class="redblock rv" id="heroCta" href="#support" data-cursor="Донат"><span class="rb-top"><span class="mono">Донат · WayForPay</span><svg class="rb-ico" viewBox="0 0 40 40" aria-hidden="true"><use href="#r-soft" width="40" height="40" fill="currentColor"></use></svg></span><span class="rb-t">Підтримати</span></a>
   </div>
 </header>
@@ -573,7 +597,7 @@ fieldset.fld{border:0;margin:0;padding:0}
     <div class="stats" style="position:relative"><span class="t" data-t="3" style="right:0;top:-30px"></span><span class="t gR" data-t="4" style="top:-30px"></span>
       <article class="scard" data-reach><p class="sc-l mono"><span>Допомога</span><i class="sc-dot red"></i></p><p class="num red"><span data-count="120000" data-suf="+">120 000+</span></p><p class="sc-d">людей отримали допомогу з 25.02.2022</p><div class="icos" style="--cols:6;--gap:6px"><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span><span style="display:contents"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg></span></div><p class="sc-leg mono"><svg viewBox="0 0 56 34" aria-hidden="true"><use href="#lips" width="56" height="34" fill="#FB0011"></use></svg> = 5 000 людей</p></article><article class="scard" data-reach><p class="sc-l mono"><span>Ініціативи</span><i class="sc-dot "></i></p><p class="num "><span data-count="140" data-suf="+">140+</span></p><p class="sc-d">реалізованих ініціатив</p><div class="icos" style="--cols:14;--gap:2px"><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span></div><p class="sc-leg mono"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg> = 1 ініціатива</p></article><article class="scard" data-reach><p class="sc-l mono"><span>Мережа</span><i class="sc-dot "></i></p><p class="num "><span data-count="11" data-suf="">11</span></p><p class="sc-d">представництв в Україні та Естонії</p><div class="icos" style="--cols:6;--gap:6px"><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-soft" width="40" height="40" fill="#FB0011"></use></svg></span></div><p class="sc-leg mono"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" width="40" height="40" fill="#262626"></use></svg> = 1 представництво</p></article><article class="scard" data-reach><p class="sc-l mono"><span>Захист</span><i class="sc-dot "></i></p><p class="num ">9 років</p><p class="sc-d">захищаємо жінок з 2018 року</p><div class="sc-tl"><p class="sc-row mono"><span>2018</span><span>2027</span></p><div class="icos" style="--cols:9;--gap:6px"><span style="display:contents"><svg viewBox="0 0 30 34" aria-hidden="true"><use href="#frag" width="30" height="34" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 30 34" aria-hidden="true"><use href="#frag" width="30" height="34" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 30 34" aria-hidden="true"><use href="#frag" width="30" height="34" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 30 34" aria-hidden="true"><use href="#frag" width="30" height="34" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 30 34" aria-hidden="true"><use href="#frag" width="30" height="34" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 30 34" aria-hidden="true"><use href="#frag" width="30" height="34" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 30 34" aria-hidden="true"><use href="#frag" width="30" height="34" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 30 34" aria-hidden="true"><use href="#frag" width="30" height="34" fill="#262626"></use></svg></span><span style="display:contents"><svg viewBox="0 0 30 34" aria-hidden="true"><use href="#frag" width="30" height="34" fill="#FB0011"></use></svg></span></div></div><p class="sc-leg mono"><svg viewBox="0 0 30 34" aria-hidden="true"><use href="#frag" width="30" height="34" fill="#262626"></use></svg> = 1 рік роботи</p></article>
     </div>
-    <div class="pdots" data-dots-for=".stats" role="tablist" aria-label="Картки цифр"></div>
+    <div class="sl-ctrl rc" data-ctrl-for=".stats" aria-label="Картки цифр"><span class="mono sl-count"><span class="rc-n">01</span> / <span class="rc-t">01</span></span><div class="sl-bars"></div><div class="sl-arrows"><button class="arr" type="button" aria-label="Назад" data-rstep="-1"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg></button><button class="arr" type="button" aria-label="Далі" data-rstep="1"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></button></div></div>
   </div>
 </section>
 
@@ -640,7 +664,7 @@ fieldset.fld{border:0;margin:0;padding:0}
       
       <div class="off-pg"><a class="off" href="https://www.divergentwoman.com/poltava" target="_blank" rel="noopener" data-reach><span class="avs"><span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" x="10" y="10" width="20" height="20" fill="#262626"></use></svg></span><img class="av-ph" src="img/h/poltava.jpg" alt="Ганна Демʼяненко" loading="lazy"></span><span class="off-city">Полтава</span><span class="mono off-role">Керівниця</span><span class="off-name">Ганна Демʼяненко</span><span class="mono off-link">Сторінка осередку →</span></a><a class="off" href="https://www.divergentwoman.com/estonia" target="_blank" rel="noopener" data-reach><span class="avs"><span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" x="10" y="10" width="20" height="20" fill="#262626"></use></svg></span><img class="av-ph" src="img/h/estonia.jpg" alt="Єлизавета Пузиревська" loading="lazy"></span><span class="off-city">Естонія</span><span class="mono off-role">Керівниця</span><span class="off-name">Єлизавета Пузиревська</span><span class="mono off-link">Сторінка осередку →</span></a><a class="off" href="https://www.divergentwoman.com/kharkiv" target="_blank" rel="noopener" data-reach><span class="avs"><span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" x="10" y="10" width="20" height="20" fill="#262626"></use></svg></span><img class="av-ph" src="img/h/kremenchuk.jpg" alt="Юлія Цибульська" loading="lazy"></span><span class="off-city">Харків</span><span class="mono off-role">Голова ГО «Інша Жінка»</span><span class="off-name">Юлія Цибульська</span><span class="mono off-link">Сторінка осередку →</span></a><a class="off" href="https://www.divergentwoman.com/kryviyrig" target="_blank" rel="noopener" data-reach><span class="avs"><span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" x="10" y="10" width="20" height="20" fill="#262626"></use></svg></span><img class="av-ph" src="img/h/kryvyirih.jpg" alt="Марина Кучер" loading="lazy"></span><span class="off-city">Кривий Ріг</span><span class="mono off-role">Керівниця</span><span class="off-name">Марина Кучер</span><span class="mono off-link">Сторінка осередку →</span></a></div><div class="off-pg"><a class="off" href="https://www.divergentwoman.com/gorishniplavni" target="_blank" rel="noopener" data-reach><span class="avs"><span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" x="10" y="10" width="20" height="20" fill="#262626"></use></svg></span><img class="av-ph" src="img/h/gplavni.jpg" alt="Ірина Гуржій" loading="lazy"></span><span class="off-city">Горішні Плавні</span><span class="mono off-role">Керівниця</span><span class="off-name">Ірина Гуржій</span><span class="mono off-link">Сторінка осередку →</span></a><a class="off" href="https://www.divergentwoman.com/oleksandriya" target="_blank" rel="noopener" data-reach><span class="avs"><span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" x="10" y="10" width="20" height="20" fill="#262626"></use></svg></span><img class="av-ph" src="img/h/oleksandriya.jpg" alt="Анна Орловська" loading="lazy"></span><span class="off-city">Олександрія</span><span class="mono off-role">Керівниця</span><span class="off-name">Анна Орловська</span><span class="mono off-link">Сторінка осередку →</span></a><a class="off" href="https://www.divergentwoman.com/znamenka" target="_blank" rel="noopener" data-reach><span class="avs"><span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" x="10" y="10" width="20" height="20" fill="#262626"></use></svg></span><img class="av-ph" src="img/h/znamianka.jpg" alt="Христина Швець" loading="lazy"></span><span class="off-city">Знамʼянка</span><span class="mono off-role">Керівниця</span><span class="off-name">Христина Швець</span><span class="mono off-link">Сторінка осередку →</span></a><a class="off" href="https://www.divergentwoman.com/svitlovodsk" target="_blank" rel="noopener" data-reach><span class="avs"><span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" x="10" y="10" width="20" height="20" fill="#262626"></use></svg></span><img class="av-ph" src="img/h/svitlovodsk.jpg" alt="Яна Кучугура" loading="lazy"></span><span class="off-city">Світловодськ</span><span class="mono off-role">Керівниця</span><span class="off-name">Яна Кучугура</span><span class="mono off-link">Сторінка осередку →</span></a></div><div class="off-pg"><a class="off" href="https://www.divergentwoman.com/kiyv" target="_blank" rel="noopener" data-reach><span class="avs"><span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" x="10" y="10" width="20" height="20" fill="#262626"></use></svg></span><img class="av-ph" src="img/h/kyiv.jpg" alt="Крістіна Демидова" loading="lazy"></span><span class="off-city">Київ</span><span class="mono off-role">Керівниця</span><span class="off-name">Крістіна Демидова</span><span class="mono off-link">Сторінка осередку →</span></a><a class="off" href="https://www.divergentwoman.com/chuhuiv" target="_blank" rel="noopener" data-reach><span class="avs"><span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" x="10" y="10" width="20" height="20" fill="#262626"></use></svg></span><img class="av-ph" src="img/h/chuhuiv.jpg" alt="Ірина Кузнецова" loading="lazy"></span><span class="off-city">Чугуїв</span><span class="mono off-role">Керівниця</span><span class="off-name">Ірина Кузнецова</span><span class="mono off-link">Сторінка осередку →</span></a><a class="off" href="https://www.divergentwoman.com/kropyvnytskyi" target="_blank" rel="noopener" data-reach><span class="avs"><span class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" x="10" y="10" width="20" height="20" fill="#262626"></use></svg></span><img class="av-ph" src="img/h/kropyvnytskyi.jpg" alt="Ірина Варакута" loading="lazy"></span><span class="off-city">Кропивницький</span><span class="mono off-role">Керівниця</span><span class="off-name">Ірина Варакута</span><span class="mono off-link">Сторінка осередку →</span></a><a class="off off-open" href="#" data-cursor="Анкета" data-reach><span class="avs"><span class="av av-off"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#r-hard" x="10" y="10" width="20" height="20" fill="currentColor"></use></svg></span></span><span class="off-city">Твоє місто?</span><span class="mono off-link">Очолити представництво →</span></a></div>
     </div>
-    <div class="pdots" data-dots-for=".offices" role="tablist" aria-label="Сторінки представництв"></div>
+    <div class="sl-ctrl rc" data-ctrl-for=".offices" aria-label="Сторінки представництв"><span class="mono sl-count"><span class="rc-n">01</span> / <span class="rc-t">01</span></span><div class="sl-bars"></div><div class="sl-arrows"><button class="arr" type="button" aria-label="Назад" data-rstep="-1"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg></button><button class="arr" type="button" aria-label="Далі" data-rstep="1"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></button></div></div>
     <div class="bars" style="position:relative"><span class="t gR" data-t="17" style="bottom:-24px"></span></div>
   </div>
 </section>
@@ -759,18 +783,31 @@ const NS = 'http://www.w3.org/2000/svg';
 const f = (v) => (Math.round(v * 100) / 100).toString();
 const pt = (x, y, r) => (r ? { x, y, r } : { x, y });
 
-/* ================= LOADER: the sign draws itself ================= */
+/* ================= LOADER: the mark draws itself, the logo assembles, then flies to its place ================= */
 function runLoader() {
   return new Promise((res) => {
-    const L = $('loader');
-    const heroZoom = () => { const im = document.querySelector('#slides img.on'); if (im && !reduce) im.classList.add('zin'); };
-    if (reduce || !L) { if (L) L.remove(); heroZoom(); res(); return; }
-    const ps = [...L.querySelectorAll('.ld-path')], pen = $('ldpen'), dot = $('lddot');
+    const L = $('loader'), html = document.documentElement;
+    const done = () => html.classList.remove('ld-on');
+    if (reduce || !L) { if (L) L.remove(); done(); res(); return; }
+    const lg = $('ldlogo'), ps = [...L.querySelectorAll('.ld-path')], pen = $('ldpen'), dot = $('lddot');
     const lens = ps.map((p) => p.getTotalLength());
     ps.forEach((p, i) => { p.style.strokeDasharray = lens[i] + ' ' + lens[i]; p.style.strokeDashoffset = lens[i]; p.style.opacity = 1; });
-    /* every stroke of the sign draws at once, start to finish together */
+    /* while only the mark is drawn it sits in the middle; the wordmark then pushes the whole logo to centre */
+    const shift = () => lg.getBoundingClientRect().width * (298 - 99) / 600;
+    lg.style.transition = 'none'; lg.style.transform = 'translateX(' + f(shift()) + 'px)'; lg.getBoundingClientRect(); lg.style.transition = '';
+    /* the wordmark rises in reading order: «інша», then «жінка» */
+    const tx = [...L.querySelectorAll('.ld-txt')].map((p) => ({ p, b: p.getBBox() }));
+    const mid = tx.reduce((m, o) => m + o.b.y + o.b.height / 2, 0) / (tx.length || 1);
+    tx.sort((u, v) => ((u.b.y + u.b.height / 2 > mid) - (v.b.y + v.b.height / 2 > mid)) || (u.b.x - v.b.x))
+      .forEach((o, i) => { o.p.style.transitionDelay = (40 * i) + 'ms'; });
     const pens = ps.map((_, i) => { if (!i) return pen; const c = pen.cloneNode(); pen.parentNode.appendChild(c); return c; });
-    const dur = Math.max(900, Math.max(...lens) / 0.45);
+    const dur = Math.max(560, Math.max(...lens) / 0.95);
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const target = () => {
+      const c = [document.querySelector('.side-logo .logo-svg'), document.querySelector('.bar .logo-svg')];
+      for (const e of c) { if (!e) continue; const r = e.getBoundingClientRect(); if (r.width > 4 && r.bottom > 0) return { r, fill: e.querySelector('path').getAttribute('fill') }; }
+      return null;
+    };
     let t0 = null;
     const step = (t) => {
       if (t0 === null) t0 = t;
@@ -780,12 +817,14 @@ function runLoader() {
         const q = p.getPointAtLength(lens[i] * e);
         pens[i].setAttribute('cx', q.x); pens[i].setAttribute('cy', q.y); pens[i].style.opacity = k < 1 ? 1 : 0;
       });
-      if (k >= 1) {
-        dot.classList.add('on');
-        setTimeout(() => { L.classList.add('out'); heroZoom(); res(); setTimeout(() => L.remove(), 1000); }, 560);
-        return;
-      }
-      requestAnimationFrame(step);
+      if (k < 1) { requestAnimationFrame(step); return; }
+      (async () => {
+        /* the dot pops and, with it, the wordmark comes in on the right while the logo settles to centre */
+        dot.classList.add('on'); L.classList.add('txt'); lg.style.transform = 'translateX(0px)';
+        await wait(1100);
+        /* then the preloader is gone at once and the logo is simply in its place in the header */
+        done(); L.remove(); res();
+      })();
     };
     requestAnimationFrame(step);
   });
@@ -824,38 +863,97 @@ const tail = (d) => d.replace(/^M[^LC]*/, '');
 const RC = 28; /* one corner radius for every turn — the rounded-rectangle corner around the hero message */
 function heroRoute() {
   const hero = $('hero'), hb = hero.getBoundingClientRect();
+  const wasM = hero.classList.contains('measuring'); hero.classList.add('measuring');
   const L = [...hero.querySelectorAll('.hli')].map((e) => rel(e, hb));
+  if (!wasM) hero.classList.remove('measuring');
   const cta = rel($('heroCta'), hb);
   const pad = 22, rl = Math.min(...L.map((b) => b.l)) - pad, rr = Math.max(...L.map((b) => b.r)) + pad, rt = Math.min(...L.map((b) => b.t)) - pad * 0.8, rbm = Math.max(...L.map((b) => b.b)) + pad * 0.8;
   if (!document.querySelector('.side').offsetParent) {
     const gx = hb.width - 10, J = pt(gx, hb.height + 2);
     return { side: false, J, hb, rt, d: 'M' + f(gx) + ' 0 L' + f(gx) + ' ' + f(J.y) };
   }
-  /* two freehand loops round the message, wound clockwise from the top: drawn like the tangle at the end, not a box */
-  const tl = Math.min(...L.map((b) => b.l)), tr = Math.max(...L.map((b) => b.r)), tt = Math.min(...L.map((b) => b.t)), tb = Math.max(...L.map((b) => b.b));
-  const cx = (tl + tr) / 2, cy = (tt + tb) / 2, n = 2.8, A = (tr - tl) / 2 * 1.28 + 18, B = (tb - tt) / 2 * 1.34 + 24;
-  const sp = (v) => Math.sign(v) * Math.pow(Math.abs(v), 2 / n);
-  const loop = [], TURNS = 2, STEP = 6;
-  for (let a = 0; a <= 360 * TURNS; a += STEP) {
-    const t = a / (360 * TURNS), th = (a - 90) * Math.PI / 180;
-    const s = 1 + 0.075 * t + 0.03 * Math.sin(2 * th + 0.7) * Math.sin(t * Math.PI) + 0.015 * Math.sin(5 * th + 1.3) * Math.sin(t * Math.PI);
-    loop.push(pt(cx + 7 * t + A * s * sp(Math.cos(th)), cy - 3 * t + B * s * sp(Math.sin(th))));
-  }
-  const y0 = loop[0].y;
-  const right = Math.max(...loop.map((p) => p.x));
-  /* leave the loops along the top, then one big quarter circle down beside the donate block */
-  const exitX = Math.max(tr + 14, Math.min(right + 90, cta.l - 30));
-  const last = loop[loop.length - 1], yE = last.y, xE = last.x;
-  const J0y = Math.max(cta.t + 40, Math.max(...loop.map((p) => p.y)) + 30);
-  const Rr = Math.max(RC, Math.min(exitX - xE - 40, J0y - yE - 10));
-  const J = pt(exitX, Math.max(J0y, yE + Rr));
-  const P = [pt(loop[0].x - 60, y0), ...loop, pt(xE + 40, yE)];
-  const d = 'M0 ' + f(y0) + ' L' + f(loop[0].x) + ' ' + f(y0) + crPath(P, 1, 1)
-    + ' L' + f(exitX - Rr) + ' ' + f(yE) + ' A' + f(Rr) + ' ' + f(Rr) + ' 0 0 1 ' + f(exitX) + ' ' + f(yE + Rr) + ' L' + f(J.x) + ' ' + f(J.y);
-  /* where each loop ends along the path, so every loop can be drawn with its own ease-in-out */
-  const cut = (n) => 'M0 ' + f(y0) + ' L' + f(loop[0].x) + ' ' + f(y0) + crPath(P.slice(0, n + 2), 1, 1);
-  const per = 360 / STEP;
-  return { side: true, J, hb, rt: y0, d, marks: [cut(1), cut(1 + per), cut(1 + 2 * per)] };
+  /* the thread comes in level with the menu and then follows the reference route (dakshgajjar.com, 1440×900):
+     a hook through line 2, down-left round the start of line 3, one long run along the top of the last line,
+     a loop round its last letters, a little squiggle down. Reference points are mapped line by line onto ours. */
+  const side = document.querySelector('.side'), sbr = side.getBoundingClientRect();
+  const n = L.length, K = n - 3; /* the reference's three lines land on our last three */
+  const LL = L[n - 1], pitch = n > 1 ? L[1].t - L[0].t : LL.h;
+  /* caps fill .05–.95 of a reference line box (Archivo, lh .78); ours sit at .13–.87 (Inter, lh .98) */
+  const Y = (yr) => { const v = (yr - 202) / 165.5, k = Math.floor(v), fr = v - k, i = K + k;
+    const top = i >= 0 && i < n ? L[i].t : L[0].t + pitch * i; return top + (0.13 + (fr - 0.05) / 0.9 * 0.74) * pitch; };
+  const X = (xr) => LL.l + (xr - 34) / 1211 * LL.w;
+  const T = (x, y) => pt(X(x), Y(y));
+  const segs = [];
+  const C = (a, b, c, front) => { const A = T(...a), B = T(...b), Cc = T(...c); segs.push({ d: ' C' + f(A.x) + ' ' + f(A.y) + ' ' + f(B.x) + ' ' + f(B.y) + ' ' + f(Cc.x) + ' ' + f(Cc.y), front, end: Cc }); };
+  const Ln = (a, front) => { const A = T(...a); segs.push({ d: ' L' + f(A.x) + ' ' + f(A.y), front, end: A }); };
+  /* from the sidebar: behind the «З», along under «ЗАСНОВАНА», round the right end of «ЖІНКАМИ.»,
+     back along under it, round the left end of «ПРАЦЮЄМО», then the long run over the last line */
+  const zs = zhStart(sbr);
+  const gap = (i) => L[i + 1].t + 0.114 * pitch; /* just above the caps of the next line */
+  const A = L[n - 4] || L[0], B = L[n - 3] || L[0], P2 = L[n - 2] || L[0];
+  const y0 = Math.max(A.t + A.h * 0.52, zs.y + RC * 2 + 14);
+  const g0 = gap(n - 4 < 0 ? 0 : n - 4), g1 = gap(n - 3), g2 = gap(n - 2);
+  const cub = (c1, c2, e, front) => segs.push({ d: ' C' + f(c1.x) + ' ' + f(c1.y) + ' ' + f(c2.x) + ' ' + f(c2.y) + ' ' + f(e.x) + ' ' + f(e.y), front, end: e });
+  const lin = (e, front) => segs.push({ d: ' L' + f(e.x) + ' ' + f(e.y), front, end: e });
+  /* behind the З, easing down into the gap */
+  const s1 = pt(A.l + A.w * 0.26, g0);
+  cub(pt(A.l + A.w * 0.06, y0), pt(A.l + A.w * 0.12, g0), s1, false);
+  /* along under ЗАСНОВАНА to the end of ЖІНКАМИ., then round its right end */
+  const rR = (g1 - g0) / 2, xr = B.r + 10;
+  lin(pt(xr, g0), true);
+  const kR = Math.min(rR * 1.33, (hb.width - 14 - xr) / 0.75);
+  cub(pt(xr + kR, g0), pt(xr + kR, g1), pt(xr, g1), true);
+  /* back along under ЖІНКАМИ., then down through ПРАЦЮЄМО between «А» and «Ц» */
+  let xc = P2.l + P2.w * 0.3, xcR = xc + P2.h * 0.7;
+  { const el = hero.querySelectorAll('.hli')[n - 2], tn = el && el.firstChild;
+    if (tn && tn.nodeType === 3 && tn.length > 3) {
+      const rg = document.createRange(); rg.setStart(tn, 2); rg.setEnd(tn, 3); const ra = rg.getBoundingClientRect();
+      rg.setStart(tn, 3); rg.setEnd(tn, 4); const rc = rg.getBoundingClientRect();
+      xc = ((ra.right + rc.left) / 2) - hb.left; xcR = rc.right - hb.left + 6;
+    } }
+  const rq = (g2 - g1) / 2 * 0.98, kq = 0.56;
+  lin(pt(xc + rq, g1), true);
+  /* down behind the «Ц» and out under it */
+  cub(pt(xc + rq * (1 - kq), g1), pt(xc, g1 + rq * (1 - kq)), pt(xc, g1 + rq), false);
+  lin(pt(xc, g2 - rq), false);
+  cub(pt(xc, g2 - rq * (1 - kq)), pt(xc + rq * (1 - kq), g2), pt(xc + rq, g2), false);
+  lin(pt(Math.max(xc + rq + 2, xcR), g2), false);
+  Ln([944.1, 537.6], true);
+  C([1131.2, 537.6], [1173.2, 525.1], [1161.6, 604.0], false);
+  /* the sweep under «К» goes into the «О»: in front of «К», behind the stroke of «О», and seen again inside its hole */
+  let oc = null;
+  { const P0 = segs[segs.length - 1].end, P1 = T(1150.0, 682.9);
+    let P2 = T(993.1, 681.4), P3 = T(1012.4, 606.9), xo = null;
+    const el = hero.querySelectorAll('.hli')[n - 1], tn = el && el.firstChild;
+    if (tn && tn.nodeType === 3) { const i = tn.data.toUpperCase().lastIndexOf('О'); if (i >= 0) { const rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + 1); const ro = rg.getBoundingClientRect();
+      xo = ro.right - hb.left + 3;
+      const cx = (ro.left + ro.right) / 2 - hb.left, ym = LL.t + LL.h * 0.52;
+      oc = { x: cx, y: ym + LL.h * 0.06, h: LL.h };
+      P3 = pt(cx, oc.y); P2 = pt(cx + (ro.right - ro.left) * 0.12, LL.t + LL.h * 0.92);
+    } }
+    const bz = (t) => { const u = 1 - t; return u * u * u * P0.x + 3 * u * u * t * P1.x + 3 * u * t * t * P2.x + t * t * t * P3.x; };
+    /* threaded like a ring: over the lower stroke of «О» into its hole, then out behind its top */
+    if (oc || xo === null || bz(1) >= xo) segs.push({ d: ' C' + [P1, P2, P3].map((p) => f(p.x) + ' ' + f(p.y)).join(' '), front: true, end: P3 });
+    else {
+      let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (bz(m) > xo) lo = m; else hi = m; }
+      const t = (lo + hi) / 2, L_ = (p, q) => pt(p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t);
+      const a1 = L_(P0, P1), b1 = L_(P1, P2), c1 = L_(P2, P3), a2 = L_(a1, b1), b2 = L_(b1, c1), M = L_(a2, b2);
+      const cs = (q1, q2, e) => ' C' + [q1, q2, e].map((p) => f(p.x) + ' ' + f(p.y)).join(' ');
+      segs.push({ d: cs(a1, a2, M), front: true, end: M });
+      segs.push({ d: cs(b2, c1, P3), front: false, end: P3 });
+    } }
+  if (oc) { const c2 = T(1086.2, 586.5), e = T(1086.2, 609.9); segs.push({ d: ' C' + f(oc.x) + ' ' + f(oc.y - oc.h * 0.34) + ' ' + f(c2.x) + ' ' + f(c2.y) + ' ' + f(e.x) + ' ' + f(e.y), front: false, end: e }); }
+  else C([1012.4, 590.9], [1086.2, 586.5], [1086.2, 609.9], false);
+  Ln([1086.2, 688.7], false);
+  /* the little squiggle, then on to the donate block where the page thread takes over */
+  const Q0 = segs[segs.length - 1].end;
+  const exitX = Math.min(cta.l - 30, hb.width - 40);
+  const J = pt(exitX, Math.min(hb.height - 8, Math.max(cta.t + 40, Q0.y + 110)));
+  const Q1 = pt(Q0.x + (J.x - Q0.x) * 0.45 - 8, Q0.y + Math.min(80, (J.y - Q0.y) * 0.55));
+  segs.push({ d: squiggle(Q0, Q1, 4, 6), front: false, end: Q1 });
+  segs.push({ d: ' C' + f(Q1.x - 10) + ' ' + f(Q1.y + 18) + ' ' + f(J.x) + ' ' + f(Math.max(Q1.y + 10, J.y - 40)) + ' ' + f(J.x) + ' ' + f(J.y), front: false, end: J });
+  const d = 'M0 ' + f(y0) + segs.map((g) => g.d).join('');
+  return { side: true, J, hb, rt: y0, d, L, segs: segs.map((g) => ({ d: g.d, front: g.front, end: g.end })), start: 'M0 ' + f(y0), y0 };
 }
 /* the sidebar leg lives in the sticky column, so it is rebuilt against the live position of the hero — it never slides off the dot */
 const sideSvg = $('sideT');
@@ -874,7 +972,7 @@ function sidePath() {
   const Y = nav.top - sb.top - SGAP, yv = hb.top + heroRt - sb.top;
   sideSvg.setAttribute('viewBox', '0 0 ' + f(sb.width) + ' ' + f(sb.height));
   /* attached while the menu rides up with the message; once the menu docks under the logo the leg lets go */
-  if (yv < Y - 2 || yv - S.y < RC * 2) return { d: '' };
+  if (yv - S.y < RC * 2) return { d: '' };
   /* one generous quarter circle from the drop into the run towards the message */
   const Rq = Math.max(RC, Math.min(yv - S.y - 16, sb.width + 2 - S.x)); /* the widest quarter circle the column allows */
   return { d: rounded([S, pt(S.x, yv, Rq), pt(sb.width + 2, yv)], RC) };
@@ -885,18 +983,54 @@ function updateSide() {
 }
 /* lift the message so the top of its frame sits level with the turn above the menu */
 function alignHero() {
-  const side = document.querySelector('.side'), h1 = document.querySelector('#hero .h1');
+  /* fit the six lines: the widest one fills the column, and the block stays clear of the top row and the donate block */
+  const hero = $('hero'), h1 = hero.querySelector('.h1');
   if (!h1) return;
-  const hero = $('hero');
-  hero.classList.add('measuring'); /* measure the lines where they will rest, not mid-reveal */
-  h1.style.marginBottom = '';
-  if (!side.offsetParent) { hero.classList.remove('measuring'); return; }
-  navProgress(true);
-  const nav = side.querySelector('.hlist').getBoundingClientRect();
-  const want = nav.top - SGAP; /* hero starts at the top of the page, so at scroll 0 its top is 0 */
-  const R0 = heroRoute(), mb = parseFloat(getComputedStyle(h1).marginBottom) || 0;
-  h1.style.marginBottom = Math.max(24, mb + (R0.rt - want)) + 'px';
+  hero.classList.add('measuring');
+  h1.style.setProperty('--hfs', '100px');
+  const lines = [...h1.querySelectorAll('.hli')];
+  const wide = Math.max(...lines.map((e) => e.getBoundingClientRect().width)) || 1;
+  const hr = hero.querySelector('.hr'), top = hero.querySelector('.hr-top');
+  const topRes = (top && top.offsetParent ? top.getBoundingClientRect().bottom - hr.getBoundingClientRect().top : parseFloat(getComputedStyle(hr).paddingTop)) + 28;
+  const big = h1.querySelector('.hbig-l') || h1, sub = h1.querySelector('.hsub');
+  const tall = big.getBoundingClientRect().height || 1;
+  const subH = sub && getComputedStyle(sub).position === 'static' ? sub.getBoundingClientRect().height + (parseFloat(getComputedStyle(sub).marginTop) || 0) : 0;
+  const mh = parseFloat(getComputedStyle(hr).minHeight), hrH = isNaN(mh) ? Math.max(560, window.innerHeight) : (mh || 1e5); /* no set height (phone): only the width decides */ /* the screen, not the overgrown test size */
+  const avail = hrH - topRes - (parseFloat(getComputedStyle(h1).marginBottom) || 0) - subH;
+  const fs = Math.max(28, Math.min(100 * h1.clientWidth / wide, 100 * avail / tall, 190));
+  h1.style.setProperty('--hfs', Math.floor(fs) + 'px');
   hero.classList.remove('measuring');
+}
+/* the giant lines drift apart on scroll; the woven thread bends with them so it stays threaded through the same letters */
+let HW = null, curOff = null;
+function warpD(d) {
+  if (!HW || !curOff) return d;
+  const B = HW.L, n = B.length, off = curOff, ss = (t) => t * t * (3 - 2 * t);
+  const dx = (y) => {
+    for (let i = 0; i < n; i++) {
+      if (y <= B[i].b) { if (!i || y >= B[i].t) return off[i]; const g = B[i].t - B[i - 1].b, t = Math.min(1, Math.max(0, (y - B[i - 1].b - g * 0.25) / Math.max(1, g * 0.5))); return off[i - 1] + (off[i] - off[i - 1]) * ss(t); }
+    }
+    return off[n - 1] * (1 - ss(Math.min(1, (y - B[n - 1].b) / HW.fade)));
+  };
+  /* every point moves with the line it sits on; control points ride with their own end of the curve, so no corner is ever bent in */
+  const sh = (x, y) => dx(y) * Math.min(1, Math.max(0, x / HW.ramp));
+  let px = 0, py = 0, out = '';
+  (d.match(/[MLCQ][^MLCQ]*/g) || []).forEach((c) => {
+    const k = c[0], v = c.slice(1).trim().split(/\s+/).map(Number);
+    const e = sh(v[v.length - 2], v[v.length - 1]), s0 = sh(px, py);
+    let r;
+    if (k === 'C') r = [v[0] + s0, v[1], v[2] + e, v[3], v[4] + e, v[5]];
+    else if (k === 'Q') r = [v[0] + (s0 + e) / 2, v[1], v[2] + e, v[3]];
+    else r = [v[0] + e, v[1]];
+    out += (out ? ' ' : '') + k + r.map(f).join(' ');
+    px = v[v.length - 2]; py = v[v.length - 1];
+  });
+  return out;
+}
+function applyWarp() {
+  if (!HW) return;
+  HW.back.setAttribute('d', warpD(HW.d));
+  HW.front.setAttribute('d', warpD(HW.done ? HW.fd : HW.d));
 }
 function drawHero(instant) {
   alignHero();
@@ -904,8 +1038,27 @@ function drawHero(instant) {
   const back = $('htb'), front = $('htf');
   [back, front].forEach((s) => { s.innerHTML = ''; s.setAttribute('viewBox', '0 0 ' + f(R.hb.width) + ' ' + f(R.hb.height)); });
   const mk = (svg, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+  const pathB = mk(back, 'path', { class: 'ht-path', d: R.d });
   const path = mk(front, 'path', { class: 'ht-path', d: R.d });
+  /* lengths where the thread runs over the letters */
+  let fr = null;
+  if (R.segs) {
+    const probe = mk(back, 'path', { d: R.start }); let acc = R.start, prev = 0; fr = [];
+    R.segs.forEach((g) => { acc += g.d; probe.setAttribute('d', acc); const L1 = probe.getTotalLength(); if (g.front) fr.push([prev, L1]); prev = L1; });
+    probe.remove();
+  }
+  const frontDash = (upto) => { /* visible front stretches up to a drawn length */
+    if (!fr) return null; const a = [0]; let at = 0;
+    fr.forEach(([s0, s1]) => { const e = Math.min(s1, upto); if (e <= s0) return; a.push(s0 - at, e - s0); at = e; });
+    if (a.length < 2) return '0 ' + (upto + 1e5); a.push(1e5); return a.map(f).join(' ');
+  };
   const len = path.getTotalLength();
+  HW = null;
+  if (R.segs && R.L) {
+    let p = pt(0, R.y0), fd = '';
+    R.segs.forEach((g) => { if (g.front) fd += 'M' + f(p.x) + ' ' + f(p.y) + g.d; p = g.end; });
+    HW = { L: R.L, d: R.d, fd, back: pathB, front: path, done: false, ramp: Math.max(24, Math.min(...R.L.map((b) => b.l))), fade: (R.L[1] ? R.L[1].t - R.L[0].t : 80) * 0.6 };
+  }
   const head = mk(front, 'circle', { class: 'ht-head', r: 4 });
   let sp = null, slen = 0, shead = null;
   if (sideSvg) {
@@ -918,9 +1071,10 @@ function drawHero(instant) {
     }
   }
   heroEnd = { x: R.J.x, y: R.J.y };
-  const finish = () => { head.style.opacity = 0; if (shead) shead.style.opacity = 0; if (sideLeg) { sideLeg.done = true; updateSide(); } if (!heroDone) { heroDone = true; build(); } };
-  if (instant || reduce) { finish(); return; }
-  path.style.strokeDasharray = len + ' ' + len; path.style.strokeDashoffset = len;
+  const finish = () => { if (HW) { HW.done = true; path.style.strokeDasharray = 'none'; applyWarp(); } head.style.opacity = 0; if (shead) shead.style.opacity = 0; if (sideLeg) { sideLeg.done = true; updateSide(); } if (!heroDone) { heroDone = true; build(); } };
+  if (instant || reduce) { if (fr) path.style.strokeDasharray = frontDash(len + 1); finish(); return; }
+  if (fr) { path.style.strokeDasharray = frontDash(0); path.style.strokeDashoffset = 0; } else { path.style.strokeDasharray = len + ' ' + len; path.style.strokeDashoffset = len; }
+  pathB.style.strokeDasharray = len + ' ' + len; pathB.style.strokeDashoffset = len;
   if (sp) { sp.style.strokeDasharray = slen + ' ' + slen; sp.style.strokeDashoffset = slen; }
   const total = slen + len, t0 = performance.now(), dur = total / 2.25; /* three times quicker */
   /* speeds up into the loops, then eases off smoothly on the way out — same speed at the hand-over, no jolt */
@@ -934,9 +1088,9 @@ function drawHero(instant) {
       const a = Math.min(slen, at); sp.style.strokeDashoffset = slen - a;
       if (at < slen) { const q = sp.getPointAtLength(a); shead.setAttribute('cx', q.x); shead.setAttribute('cy', q.y); shead.style.opacity = 1; } else shead.style.opacity = 0;
     }
-    const b = Math.max(0, at - slen); path.style.strokeDashoffset = len - b;
+    const b = Math.max(0, at - slen); pathB.style.strokeDashoffset = len - b; if (fr) path.style.strokeDasharray = frontDash(b); else path.style.strokeDashoffset = len - b;
     if (at > slen) { const q = path.getPointAtLength(b); head.setAttribute('cx', q.x); head.setAttribute('cy', q.y); head.style.opacity = 1; }
-    if (k < 1) requestAnimationFrame(step); else { path.style.strokeDasharray = 'none'; if (sp) sp.style.strokeDasharray = 'none'; finish(); }
+    if (k < 1) requestAnimationFrame(step); else { path.style.strokeDasharray = fr ? frontDash(len + 1) : 'none'; pathB.style.strokeDasharray = 'none'; if (sp) sp.style.strokeDasharray = 'none'; finish(); }
   };
   requestAnimationFrame(step);
 }
@@ -1297,6 +1451,11 @@ $('dlgf').addEventListener('submit', (e) => {
 });
 ['f-name', 'f-tel', 'f-mail'].forEach((id) => $(id).addEventListener('input', () => { $('ferr').hidden = true; }));
 
+/* the giant lines slide apart as the page scrolls: odd lines left, even lines right */
+const hlis = [...document.querySelectorAll('#hero .hli')];
+let dq = false;
+const drift = () => { dq = false; const y = Math.min(window.scrollY, window.innerHeight * 1.3); curOff = hlis.map((_, i) => (i % 2 ? 1 : -1) * y * 0.09); hlis.forEach((e, i) => { e.style.transform = y > 0 ? 'translateX(' + f(curOff[i]) + 'px)' : ''; }); applyWarp(); };
+if (!reduce) addEventListener('scroll', () => { if (!dq) { dq = true; requestAnimationFrame(drift); } }, { passive: true });
 /* sequence: loader → headline → hero thread → scroll thread */
 let rt;
 new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (heroDone) { drawHero(true); build(); } else alignHero(); }, 160); }).observe(root);
@@ -1310,22 +1469,27 @@ Promise.all([runLoader(), fontsReady]).then(() => {
 });
 }
 
-/* ---- phone: page dots under sideways card rows ---- */
-document.querySelectorAll('.pdots[data-dots-for]').forEach((dots) => {
-  const row = document.querySelector(dots.dataset.dotsFor);
+/* ---- phone: counter, bars and arrows under sideways card rows (same controls as the stories slider) ---- */
+document.querySelectorAll('.rc[data-ctrl-for]').forEach((ctl) => {
+  const row = document.querySelector(ctl.dataset.ctrlFor);
   if (!row) return;
   const pages = [...row.children].filter((c) => c.matches('.off-pg, .scard, .pol'));
-  dots.innerHTML = pages.map((_, i) => '<button type="button" role="tab" aria-label="' + (i + 1) + ' з ' + pages.length + '"></button>').join('');
-  const btns = [...dots.children];
+  const n = pages.length, pad = (k) => String(k).padStart(2, '0');
+  ctl.querySelector('.rc-t').textContent = pad(n);
+  const bars = ctl.querySelector('.sl-bars');
+  bars.innerHTML = pages.map((_, i) => '<button type="button" aria-label="' + (i + 1) + ' з ' + n + '" data-rgo="' + i + '"></button>').join('');
+  const btns = [...bars.children], cnt = ctl.querySelector('.rc-n');
   const left = (el) => el.offsetLeft - pages[0].offsetLeft;
   const cur = () => {
-    if (row.scrollLeft >= row.scrollWidth - row.clientWidth - 2) return pages.length - 1;
+    if (row.scrollLeft >= row.scrollWidth - row.clientWidth - 2) return n - 1;
     let k = 0, best = Infinity;
     pages.forEach((p, i) => { const dd = Math.abs(left(p) - row.scrollLeft); if (dd < best) { best = dd; k = i; } });
     return k;
   };
-  const mark = () => { const k = cur(); btns.forEach((b, i) => b.setAttribute('aria-selected', i === k ? 'true' : 'false')); };
-  btns.forEach((b, i) => b.addEventListener('click', () => row.scrollTo({ left: left(pages[i]), behavior: 'smooth' })));
+  const mark = () => { const k = cur(); cnt.textContent = pad(k + 1); btns.forEach((b, i) => b.classList.toggle('on', i === k)); };
+  const go = (k) => row.scrollTo({ left: left(pages[(k + n) % n]), behavior: 'smooth' });
+  btns.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  ctl.querySelectorAll('[data-rstep]').forEach((b) => b.addEventListener('click', () => go(cur() + (+b.dataset.rstep))));
   let q = false; row.addEventListener('scroll', () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; mark(); }); }, { passive: true });
   addEventListener('resize', mark); mark();
 });
