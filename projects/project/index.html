@@ -848,6 +848,7 @@ fieldset.fld{border:0;margin:0;padding:0}
 .say-m{font-size:27px}
 .sh{flex-direction:column;align-items:flex-start;margin-bottom:28px}.one .pgrid{grid-template-columns:minmax(0,1fr)}
 }
+#tags a{color:inherit;text-decoration:none;background-image:linear-gradient(#FB0011,#FB0011);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}#tags a:hover{background-size:100% 1px}
 </style>
 </head>
 <body>
@@ -947,6 +948,7 @@ document.addEventListener('mouseleave',()=>{c.style.opacity=0})}
 /* напрямки: ключ, назва на картці */
 const D=[['biz','Підприємництво'],['gbv','Протидія насильству'],['com','Відновлення громад'],['rei','Реінтеграція'],['eco','Економічне посилення'],['you','Молодь і чоловіки']];
 const DN=Object.fromEntries(D),P='Полтавщина',H='Харківщина',K='Кіровоградщина',N='Дніпропетровщина',U='Вся Україна';
+const RC={[P]:'../../network/poltava/',[H]:'../../network/chuhuiv/',[K]:'../../network/kropyvnytskyi/'};
 /* i: адреса, t: назва, g: напрямки (перший головний), r: регіони, c: фото або a — заглушка з квіткою, a: пропорція превʼю, s: рядок на картці, d: опис у відкритій картці, f: факти */
 const L=[
 {i:'tech-driven-growth',t:'Tech Driven Growth',g:['biz'],r:[U],c:'tdg',a:.8,s:'Акселерація для жінок-підприємниць.',d:'Програма акселерації для жінок-підприємниць на старті: цифрові інструменти, технології та лідерські навички, щоб масштабувати бізнес. Найкращі випускниці отримують фінансову підтримку.',f:[['Роки','2026, два цикли'],['Де','Вся Україна, онлайн'],['Партнери','ESTDEV, Garage48, BPW Estonia'],['Підтримка','30 місць, до 1 000 € на бізнес']]},
@@ -1074,7 +1076,7 @@ function page(){
   document.title='Інша Жінка — '+p.t.replace(/<[^>]+>/g,'');
   $('crumb').textContent=p.t;$('num').textContent=p.n;
   $('kv').innerHTML=cov?`<img src="img/c/${cov}.webp" alt="" style="object-position:${x.pos||POS[p.c]||'50% 28%'}">`:'<img class="phf" src="img/r-soft.webp" alt="">';
-  $('tags').innerHTML=[st&&`<li><span class="st${open?' go':''}">${st}</span></li>`,...p.g.map(g=>`<li>${DN[g]}</li>`),...(p.r.length?[`<li>${p.r.join(', ')}</li>`]:[]),yr&&`<li>${yr}</li>`].filter(Boolean).join('');
+  $('tags').innerHTML=[st&&`<li><span class="st${open?' go':''}">${st}</span></li>`,...p.g.map(g=>`<li>${DN[g]}</li>`),...(p.r.length?[`<li>${p.r.map(r=>RC[r]?`<a href="${RC[r]}">${r}</a>`:r).join(', ')}</li>`]:[]),yr&&`<li>${yr}</li>`].filter(Boolean).join('');
   $('ttl').textContent=p.t;$('line').textContent=x.line||p.s;
   const dn='<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
   /* кнопка стану набору вгорі праворуч: відкрито веде на заявку, закрито — до дат; без дат кнопки немає */
