@@ -713,6 +713,10 @@ fieldset.fld{border:0;margin:0;padding:0}
 .cnt span{display:block;margin-top:10px;color:#BDBDBD;max-width:210px}
 
 /* map section */
+.mrow .cnt{grid-column:1/-1;margin:0;border-top:0}
+.mrow .cnt>div{padding-top:0}
+.mrow .cnt b{color:var(--g)}
+.mrow .cnt span{color:#6B6B6B}
 .mrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;margin-bottom:40px}
 .mrow h2{grid-column:1/4;max-width:900px}
 .yrs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -908,12 +912,6 @@ fieldset.fld{border:0;margin:0;padding:0}
     <div class="pt-row"><nav aria-label="Шлях"><ol class="crumbs mono"><li><a href="../">Головна</a></li><li><span aria-current="page">Мережа</span></li></ol></nav>
     <div class="pt-act"><span class="lang mono"><button class="lang-sw" type="button" lang="en" aria-label="Switch to English">Eng</button></span><a class="btn btn-light btn-sm" href="#">Підтримати</a></div></div>
     <h1 class="h2 pt-h">Мережа <span class="mu2">представництв</span></h1>
-    <div class="cnt mono" id="cnt">
-    <div><b data-to="11">11</b><span>міст в Україні</span></div>
-    <div><b data-to="1" data-pad="2">01</b><span>представництво в ЄС</span></div>
-    <div><b data-to="4">4</b><span>області</span></div>
-    <div><b data-to="2018" data-from="2026">2018</b><span>засновано</span></div>
-  </div>
   </div>
 </header>
 
@@ -922,7 +920,12 @@ fieldset.fld{border:0;margin:0;padding:0}
   <div class="wrap">
     <div class="sec-head mono"><span>Карта мережі</span></div>
     <div class="mrow">
-      <h2 class="h2 rise">Оберіть місто, <span class="mu">щоб побачити керівницю і контакти</span></h2>
+      <div class="cnt mono" id="cnt">
+        <div><b data-to="11">11</b><span>міст в Україні</span></div>
+        <div><b data-to="1" data-pad="2">01</b><span>представництво в ЄС</span></div>
+        <div><b data-to="4">4</b><span>області</span></div>
+        <div><b data-to="2018" data-from="2026">2018</b><span>засновано</span></div>
+      </div>
     </div>
     <div class="nmap">
       <div class="mbox" id="mbox"><div class="yrs" id="yrs" role="group" aria-label="Як росла мережа"><span class="mono">Ріст мережі</span><button type="button" data-y="2018" aria-pressed="false">2018<small>1</small></button><button type="button" data-y="2020" aria-pressed="false">2020<small>3</small></button><button type="button" data-y="2026" aria-pressed="true">Сьогодні<small>12</small></button></div>
@@ -1079,11 +1082,12 @@ hit.addEventListener('click',e=>{
   $('lead').scrollIntoView({behavior:calm?'auto':'smooth'});
 });
 
-/* hero counters */
+/* counters in the map section: count up when they come into view */
 const cnt=[...document.querySelectorAll('#cnt b[data-to]')];
-if(!calm){cnt.forEach(b=>{const to=+b.dataset.to,from=+(b.dataset.from||0),pad=+(b.dataset.pad||0),sm=b.querySelector('small'),t0=performance.now()+900,dur=1300;
-  const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-k,3),v=Math.round(from+(to-from)*e);b.firstChild.nodeValue=String(v).padStart(pad,'0');if(k<1)requestAnimationFrame(f)};
-  b.firstChild.nodeValue=String(from).padStart(pad,'0');requestAnimationFrame(f)})}
+if(!calm){cnt.forEach(b=>{b.firstChild.nodeValue=String(+(b.dataset.from||0)).padStart(+(b.dataset.pad||0),'0')});
+  new IntersectionObserver((en,ob)=>{if(!en[0].isIntersecting)return;ob.disconnect();const t0=performance.now(),dur=1300;
+    cnt.forEach(b=>{const to=+b.dataset.to,from=+(b.dataset.from||0),pad=+(b.dataset.pad||0);
+      const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-k,3);b.firstChild.nodeValue=String(Math.round(from+(to-from)*e)).padStart(pad,'0');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},{threshold:.6}).observe($('cnt'))}
 
 /* form */
 $('lf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();
