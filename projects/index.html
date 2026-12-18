@@ -764,6 +764,7 @@ fieldset.fld{border:0;margin:0;padding:0}
 }
 .cur.inv{background:var(--lt)}
 .pt-act .btn-light:hover,.pt-act .btn-light:focus-visible{background:#000;color:var(--lt)}
+.big-c a.pol-kv{display:block;color:inherit}.big-c .pol-t a{color:inherit;text-decoration:none}.big-c .pol-t a:hover{text-decoration:underline;text-decoration-color:#FB0011;text-decoration-thickness:1px;text-underline-offset:.12em}
 </style>
 </head>
 <body>
@@ -970,7 +971,7 @@ function draw(anim){
   $('nf').hidden=!!l.length;big.hidden=!l.length;if(!l.length){shown=[];mz.style.height='0px';return}
   const o=l.find(p=>p.i===st.o)||l[0],fresh=big.dataset.i!==o.i;st.o=o.i;
   if(fresh){big.dataset.i=o.i;big.style.setProperty('--r',Math.max(1,o.a));
-    big.innerHTML=`<span class="pol-top mono"><span class="pol-n">${o.n}</span><span>${DN[o.g[0]]}</span></span><span class="pol-kv">${kv(o)}${cZ(o)}</span><div class="pol-cap"><h2 class="pol-t">${o.t}</h2></div><p class="big-d">${o.d}</p><dl class="fx">${o.f.map(([k,v])=>`<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('')}</dl><a class="btn btn-red" href="../projects/project/#${o.i}" target="_blank" rel="noopener" data-open>Сторінка проєкту ${AR}</a>`;
+    big.innerHTML=`<span class="pol-top mono"><span class="pol-n">${o.n}</span><span>${DN[o.g[0]]}</span></span><a class="pol-kv" href="../projects/project/#${o.i}" data-open>${kv(o)}${cZ(o)}</a><div class="pol-cap"><h2 class="pol-t"><a href="../projects/project/#${o.i}">${o.t}</a></h2></div><p class="big-d">${o.d}</p><dl class="fx">${o.f.map(([k,v])=>`<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('')}</dl><a class="btn btn-red" href="../projects/project/#${o.i}" data-open>Сторінка проєкту ${AR}</a>`;
     if(anim&&!calm)big.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.16,1,.3,1)'})}
   const was=new Set(shown);
   shown=l.filter(p=>p!==o).map((p,k)=>[near(p,o),k,p]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
