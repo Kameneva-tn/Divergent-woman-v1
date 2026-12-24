@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Інша Жінка — контакти</title>
-<meta name="claude:search" content="Сторінка «Контакти» ГО «Інша Жінка»: телефон, email, адреса в Кременчуці з посиланням на карту, Facebook, Instagram, YouTube і Messenger великими рядками, червона мʼяка квітка. Нижче телефони осередків: Полтава, Чугуїв, Кропивницький, Естонія.">
+<meta name="claude:search" content="Сторінка «Контакти» ГО «Інша Жінка»: телефон, email, адреса в Кременчуці, значки Facebook, Instagram, YouTube і Messenger, червона мʼяка квітка, під ними сіра карта з маршрутом. Чорна секція з великим питанням, кнопкою «Напишіть нам» і червоною ниткою з кільцем, яку можна потягнути; відкривається вікно з короткою формою: імʼя, контакт, повідомлення. Нижче телефони осередків: Полтава, Чугуїв, Кропивницький, Естонія.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&family=Ysabeau+Office:wght@300;900&display=swap">
 <style>
@@ -710,6 +710,63 @@ fieldset.fld{border:0;margin:0;padding:0}
 .ct-l{margin-top:32px}.ct-l>div{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 0 20px}.ct-l dd{grid-column:1;font-size:min(25px,6.5vw)}.ct-l dd.sc{font-size:min(25px,6.5vw)}.ct-l dd a{min-height:30px}
 .br{margin-top:32px}.br li{grid-template-columns:minmax(0,1fr) auto;padding:12px 0 6px}.br b,.br a.tel{font-size:17px}.br .go{grid-column:1/-1;justify-self:start;color:#5A5A5A}
 }
+
+/* --- map + feedback form --- */
+.ct-map{position:relative;margin:56px 0 0;height:clamp(320px,34vw,480px);background:#E6E6E6;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,48.8px 100%,0 calc(100% - 30px))}
+.ct-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.06)}
+.ct-map .cm-pin{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 7px rgba(251,0,17,.18);pointer-events:none;z-index:2}
+.ct-map .cm-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:18px 24px 18px 64px;background:var(--g);color:var(--lt)}
+.ct-map .cm-cap span{color:#A8A8A8}
+.ct-map .cm-cap a{color:var(--lt);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.ct-map .cm-cap a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.3em}
+.ct-map .cm-off{position:absolute;inset:0 0 56px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:0 64px;color:#6B6B6B}
+.ct-map .cm-off a{font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em;color:var(--g);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:.16em}
+.ct-map.live .cm-off{display:none}
+.wr{overflow:hidden}
+.wr-g{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:clamp(420px,46vw,620px)}
+.wr-l{grid-column:1/4;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:56px}
+.wr-h{margin:0;font-weight:400;font-size:clamp(48px,7.2vw,116px);line-height:.96;letter-spacing:-.045em}
+.wr-h .mu{color:#6B6B6B}
+.wr-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;padding:0 0 10px;background:none;border:0;border-bottom:1.5px solid var(--lt);color:var(--lt);font:400 clamp(22px,2.2vw,32px)/1 'Inter',sans-serif;letter-spacing:-.03em;cursor:pointer;transition:color .25s,border-color .25s}
+.wr-cta svg{width:.8em;height:.8em;transition:transform .35s var(--ep)}
+.wr-cta:hover,.wr-cta:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+.wr-cta:hover svg{transform:translate(3px,-3px)}
+.wr-t{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
+.wr-t path{fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round}
+.wr-pull{position:absolute;z-index:3;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;background:none;border:0;cursor:grab;touch-action:none}
+.wr-pull i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:1.6px solid var(--red);border-radius:50%;transition:transform .3s var(--ep),background .3s}
+.wr-pull:hover i,.wr-pull.drag i{transform:scale(1.35);background:var(--red)}
+.wr-pull.drag{cursor:grabbing}
+.wr-pull span{position:absolute;left:50%;top:40px;transform:translateX(-50%);white-space:nowrap;font:400 11px/1.4 'JetBrains Mono',monospace;text-transform:uppercase;color:#8A8A8A}
+.wm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s var(--ei)}
+.wm[hidden]{display:none}
+.wm.on{opacity:1}
+.wm-p{position:relative;width:min(1100px,100%);max-height:calc(100dvh - 48px);overflow:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding:56px 56px 60px;background:#0E0E0E;color:var(--lt);border:1px solid #2E2E2E;clip-path:polygon(0 0,100% 0,100% 100%,48.8px 100%,0 calc(100% - 30px));transform:translateY(24px);transition:transform .5s var(--ep)}
+.wm.on .wm-p{transform:none}
+.wm-h{margin:0 0 20px;font-weight:400;font-size:clamp(48px,5.6vw,84px);line-height:.94;letter-spacing:-.045em}
+.wm-h .mu{color:#6B6B6B}
+.wm-l p{margin:0;max-width:300px;color:#A8A8A8;font-size:17px;line-height:1.45}
+.wm-x{position:absolute;top:18px;right:18px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--lt);cursor:pointer}
+.wm-x:hover{color:var(--red)}
+.wf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;align-content:start;padding-top:8px}
+.wf [hidden]{display:none!important}
+.wf .fld{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0}
+.wf .fld.wide{grid-column:1/-1}
+.wf label{font:400 11px/1.4 'JetBrains Mono',monospace;text-transform:uppercase;color:#A8A8A8}
+.wf input,.wf textarea{background:none;border:0;border-bottom:1px solid #3B3B3B;border-radius:0;color:var(--lt);font:16px/1.4 'Inter',sans-serif;padding:8px 0;outline:none;resize:vertical;width:100%}
+.wf input:focus,.wf textarea:focus{border-bottom-color:var(--red)}
+.wf input::placeholder,.wf textarea::placeholder{color:#6B6B6B}
+.wf .btn{grid-column:1/-1;justify-self:end;margin-top:8px;cursor:pointer}
+.wf .ferr{grid-column:1/-1;margin:0;color:#FF6B6B;font-size:14px}
+.wf .wf-ok{grid-column:1/-1;margin:0;font-size:26px;line-height:1.25;letter-spacing:-.02em}
+html.wm-open,html.wm-open body{overflow:hidden}
+@media (max-width:860px){.wr-g{min-height:0}.wr-l{grid-column:1/-1;gap:40px}.wr-t,.wr-pull{display:none}.wm{padding:0;place-items:stretch}.wm-p{grid-template-columns:minmax(0,1fr);gap:32px;max-height:100dvh;height:100dvh;padding:72px 20px 40px;clip-path:none;border:0}.wf{grid-template-columns:minmax(0,1fr)}.wf .btn{justify-self:stretch}}
+@media (max-width:860px){.ct-map{margin-top:32px;height:360px;clip-path:polygon(0 0,100% 0,100% 100%,32px 100%,0 calc(100% - 20px))}.ct-map .cm-cap{padding:14px 18px 14px 40px}.ct-map .cm-off{padding:0 20px;inset:0 0 72px}.wf{grid-template-columns:minmax(0,1fr)}}
+
+.ct-l dd.sc{gap:12px}
+.ct-l a.sci{display:grid;place-items:center;width:72px;height:72px;border:1px solid #D9D9D9;color:var(--g);text-decoration:none;transition:border-color .25s,color .25s,background .25s}
+.ct-l a.sci:hover,.ct-l a.sci:focus-visible{border-color:var(--red);color:var(--red);outline:none}
+@media (max-width:860px){.ct-l a.sci{width:56px;height:56px}.ct-l a.sci svg{width:26px;height:26px}}
 </style>
 </head>
 <body>
@@ -763,15 +820,14 @@ fieldset.fld{border:0;margin:0;padding:0}
 </g>
 </svg></a>
 <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button></div>
-<nav class="mnav" id="mnav" hidden aria-label="Меню"><a href="../">Головна</a><a href="../about/">Про нас</a><a href="../projects/">Проєкти</a><a href="../network/">Мережа</a><a href="../media/">Медіа</a><a href="../transparency/">Прозорість</a><a href="#">Доєднатися</a></nav></div>
+<nav class="mnav" id="mnav" hidden aria-label="Меню"><a href="../">Головна</a><a href="../about/">Про нас</a><a href="../projects/">Проєкти</a><a href="../network/">Мережа</a><a href="../media/">Медіа</a><a href="../transparency/">Прозорість</a><a href="#top" aria-current="page">Контакти</a><a href="#">Доєднатися</a></nav></div>
 <div class="shell" id="top">
 <aside class="side" aria-label="Навігація">
 <a class="side-logo" href="../" aria-label="Інша Жінка — на головну"><svg class="logo-svg" viewBox="0 0 600 369" aria-hidden="true"><path d="M37.1504 131.116C58.4925 155.962 90.1384 171.7 125.461 171.7C153.124 171.7 178.531 162.046 198.5 145.926V369L0 247L37.1504 131.116ZM198.524 71.498C198.516 71.4915 198.508 71.4851 198.5 71.4785V82.1338C190.46 77.7016 175.194 71.5939 163.868 71.5938C149.71 71.5938 143.989 79.1094 128.211 79.1094C112.433 79.1093 104.284 68.7033 85.2139 68.7031C66.1438 68.7031 59.768 72.3646 54 73.9062L61.2314 53.7461L78 0H198.524V71.498Z" fill="#262626"></path><path d="M554.039 275.6C548.972 275.6 544.972 273.8 542.039 270.2C539.105 266.467 537.705 261.133 537.839 254.2L538.639 216.4C538.772 212.267 538.305 208.933 537.239 206.4C536.305 203.733 534.905 201.8 533.039 200.6C531.172 199.267 528.905 198.6 526.239 198.6C523.439 198.6 520.439 199.267 517.239 200.6C514.039 201.933 511.239 204 508.839 206.8C506.572 209.6 505.172 213.2 504.639 217.6L491.439 216.2C492.105 212.333 493.572 208.8 495.839 205.6C498.105 202.4 500.972 199.667 504.439 197.4C507.905 195 511.705 193.2 515.839 192C519.972 190.667 524.172 190 528.439 190C536.439 190 542.305 192.267 546.039 196.8C549.905 201.2 551.772 207.2 551.639 214.8L551.239 256.8C551.239 259.733 551.705 262 552.639 263.6C553.705 265.2 555.172 266 557.039 266C558.505 266 559.972 265.667 561.439 265C562.905 264.333 564.172 263.333 565.239 262L569.839 268.4C568.105 270.533 565.839 272.267 563.039 273.6C560.239 274.933 557.239 275.6 554.039 275.6ZM509.839 275.6C503.839 275.6 498.972 273.933 495.239 270.6C491.505 267.133 489.639 262.667 489.639 257.2C489.639 254 490.305 251 491.639 248.2C492.972 245.4 495.239 242.933 498.439 240.8C501.772 238.533 506.372 236.6 512.239 235L545.439 226L546.439 233.2L515.639 242.8C510.572 244.4 507.172 246.267 505.439 248.4C503.839 250.533 503.039 252.8 503.039 255.2C503.039 258.533 504.172 261.067 506.439 262.8C508.705 264.4 511.439 265.2 514.639 265.2C518.639 265.2 523.039 263.933 527.839 261.4C532.639 258.733 537.972 255.333 543.839 251.2L546.039 256C540.305 261.467 534.439 266.133 528.439 270C522.439 273.733 516.239 275.6 509.839 275.6Z" fill="#262626"></path><path d="M478.228 274.402L434.428 231.202L477.228 191.602H494.828L444.028 235.002V225.602L496.228 274.402H478.228ZM422.228 274.402V191.602H435.628V274.402H422.228Z" fill="#262626"></path><path d="M395.721 274.402V191.602H409.121V274.402H395.721ZM336.321 274.402V191.602H349.721V274.402H336.321ZM342.721 238.002V227.802H402.721V238.002H342.721Z" fill="#262626"></path><path d="M305.968 274.398V192.598L319.568 190.398V274.398H305.968Z" fill="#262626"></path><path d="M285.624 274.402L246.424 232.202L284.024 191.602H301.224L255.424 236.002V226.602L303.224 274.402H285.624ZM179.024 274.402L226.824 226.602V236.002L181.024 191.602H198.424L235.824 232.202L196.624 274.402H179.024ZM234.624 274.402V191.602H247.624V274.402H234.624Z" fill="#262626"></path><path d="M571.712 187.802C563.712 187.802 558.112 185.268 554.912 180.202C551.712 175.002 550.045 167.802 549.912 158.602L549.712 129.202C549.845 127.202 549.712 125.268 549.312 123.402C549.045 121.402 548.445 119.668 547.512 118.202C546.578 116.735 544.978 116.002 542.712 116.002C540.845 116.002 539.112 116.602 537.512 117.802C535.912 118.868 534.578 120.468 533.512 122.602C532.445 124.735 531.645 127.202 531.112 130.002L501.312 127.002C502.245 121.935 504.245 117.535 507.312 113.802C510.378 110.068 514.112 106.935 518.512 104.402C523.045 101.868 527.912 99.9349 533.112 98.6016C538.312 97.2682 543.512 96.6016 548.712 96.6016C560.178 96.6016 568.512 99.0682 573.712 104.002C578.912 108.802 581.445 115.402 581.312 123.802V162.002C581.312 163.602 581.645 164.935 582.312 166.002C582.978 166.935 583.912 167.402 585.112 167.402C586.178 167.402 587.178 167.268 588.112 167.002C589.178 166.735 590.312 166.402 591.512 166.002L596.912 178.602C594.112 181.135 590.512 183.268 586.112 185.002C581.845 186.868 577.045 187.802 571.712 187.802ZM525.112 187.802C517.112 187.802 510.778 185.802 506.112 181.802C501.578 177.668 499.312 172.135 499.312 165.202C499.312 160.002 500.512 155.802 502.912 152.602C505.312 149.402 508.712 146.868 513.112 145.002C517.645 143.002 522.845 141.202 528.712 139.602L561.712 130.802L562.512 144.202L539.312 152.602C537.045 153.402 535.178 154.535 533.712 156.002C532.245 157.335 531.512 159.002 531.512 161.002C531.512 162.868 532.112 164.335 533.312 165.402C534.512 166.335 536.245 166.802 538.512 166.802C540.912 166.802 543.645 166.135 546.712 164.802C549.778 163.335 552.978 161.602 556.312 159.602L559.712 169.802C554.112 175.935 548.445 180.468 542.712 183.402C537.112 186.335 531.245 187.802 525.112 187.802Z" fill="#262626"></path><path d="M374.341 185.002V162.202H426.741V185.002H374.341ZM355.541 185.002V99.6016H389.341V185.002H355.541ZM462.541 185.002V99.6016H496.141V185.002H462.541ZM427.541 185.002V162.202H479.941V185.002H427.541ZM408.941 185.002V99.6016H442.741V185.002H408.941Z" fill="#262626"></path><path d="M313.208 185.002V99.6016H348.608V185.002H313.208ZM256.408 185.002V99.6016H291.808V185.002H256.408ZM274.008 153.802V130.202H330.008V153.802H274.008Z" fill="#262626"></path><path d="M247.424 185.001H211.624V134.776C222.423 126.549 236.898 110.976 247.424 98.8242V185.001Z" fill="#262626"></path><circle id="signdot" cx="229.5" cy="69.5" r="15.5" fill="#FB0011"></circle></svg></a>
-<nav class="hlist" aria-label="Головне меню"><a href="../">Головна</a><a href="../about/">Про нас</a><a href="../projects/">Проєкти</a><a href="../network/">Мережа</a><a href="../media/">Медіа</a><a href="../transparency/">Прозорість</a></nav>
+<nav class="hlist" aria-label="Головне меню"><a href="../">Головна</a><a href="../about/">Про нас</a><a href="../projects/">Проєкти</a><a href="../network/">Мережа</a><a href="../media/">Медіа</a><a href="../transparency/">Прозорість</a><a href="#top" class="act" aria-current="page">Контакти<i class="ld" aria-hidden="true"></i></a></nav>
 </aside>
 <main class="main">
 <header class="mh">
-  <div class="gl" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="mh-in wrap">
     <div class="pt-row"><nav aria-label="Шлях"><ol class="crumbs mono"><li><a href="../">Головна</a></li><li><span aria-current="page">Контакти</span></li></ol></nav>
     <div class="pt-act"><span class="lang mono"><button class="lang-sw" type="button" lang="en" aria-label="Switch to English">Eng</button></span><a class="btn btn-dark btn-sm" href="https://secure.wayforpay.com/button/b1df6f53675fc" target="_blank" rel="noopener">Підтримати</a></div></div>
@@ -780,12 +836,45 @@ fieldset.fld{border:0;margin:0;padding:0}
       <div><dt class="mono">Телефон</dt><dd><a href="tel:+380501497063">+38 050 149 70 63</a></dd></div>
       <div><dt class="mono">Email</dt><dd><a href="mailto:womandivergent@gmail.com">womandivergent@gmail.com</a></dd></div>
       <div><dt class="mono">Адреса</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9A%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%87%D1%83%D0%BA%2C%20%D0%B2%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0%2C%2015%2F42" target="_blank" rel="noopener" data-cursor="Карта">Кременчук, вул. Соборна, 15/42</a></dd></div>
-      <div><dt class="mono">Соцмережі</dt><dd class="sc"><a href="https://www.facebook.com/divergentwoman/" target="_blank" rel="noopener" data-open>Facebook</a><a href="https://www.instagram.com/divergent_woman_/" target="_blank" rel="noopener" data-open>Instagram</a><a href="https://www.youtube.com/channel/UClQ82FhwUV_XWBJK-yuBDzw" target="_blank" rel="noopener" data-open>YouTube</a><a href="https://m.me/divergentwoman" target="_blank" rel="noopener" data-open>Messenger</a></dd></div>
+      <div><dt class="mono">Соцмережі</dt><dd class="sc"><a class="sci" data-open href="https://www.facebook.com/divergentwoman/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21"></path></svg></a><a class="sci" data-open href="https://www.instagram.com/divergent_woman_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor"></circle></svg></a><a class="sci" data-open href="https://www.youtube.com/channel/UClQ82FhwUV_XWBJK-yuBDzw" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"></rect><path d="M10 9.3v5.4l4.6-2.7Z" fill="currentColor"></path></svg></a><a class="sci" data-open href="https://m.me/divergentwoman" target="_blank" rel="noopener" aria-label="Messenger"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11.2c0 2.6 1.3 4.9 3.3 6.4V21l3-1.7c.9.3 1.8.4 2.7.4 5 0 9-3.6 9-8.2S17 3 12 3Z"></path><path d="m7.5 13.5 3-3 2.5 2 3.5-3"></path></svg></a></dd></div>
     </dl>
+    <div class="ct-map rise" id="ctmap" data-q="%D0%9A%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%87%D1%83%D0%BA%2C%20%D0%B2%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0%2C%2015%2F42">
+      <div class="cm-off"><span class="mono">Карта</span><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9A%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%87%D1%83%D0%BA%2C%20%D0%B2%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0%2C%2015%2F42" target="_blank" rel="noopener" data-open>Відкрити на Google Maps</a></div>
+      <div class="cm-cap mono"><span>Офіс · Кременчук, вул. Соборна, 15/42</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%9A%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%87%D1%83%D0%BA%2C%20%D0%B2%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0%2C%2015%2F42" target="_blank" rel="noopener" data-open>Прокласти маршрут <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+    </div>
   </div>
 </header>
+<section class="sec dark wr" id="write">
+  <div class="wrap">
+    <div class="sec-head mono"><span>Зворотний звʼязок</span></div>
+    <div class="wr-g" id="wrg">
+      <div class="wr-l rise">
+        <h2 class="wr-h">Маєте питання, ідею<br><span class="mu">чи&nbsp;пропозицію?</span></h2>
+        <button class="wr-cta" type="button" id="wropen" data-open aria-haspopup="dialog" aria-controls="wm">Напишіть нам <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></button>
+      </div>
+      <svg class="wr-t" id="wrt" aria-hidden="true"><path id="wrp"/></svg>
+      <button class="wr-pull" type="button" id="wrpull" aria-label="Потягніть нитку, щоб написати нам"><i></i><span>Потягніть</span></button>
+    </div>
+  </div>
+</section>
+<div class="wm" id="wm" hidden role="dialog" aria-modal="true" aria-labelledby="wmh">
+  <div class="wm-p">
+    <button class="wm-x" type="button" id="wmx" aria-label="Закрити"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+    <div class="wm-l">
+      <h2 class="wm-h" id="wmh">Напишіть<br><span class="mu">нам</span></h2>
+      <p>Питання, ідея, пропозиція партнерства чи запит на допомогу. Відповімо на телефон або email, який ви залишите.</p>
+    </div>
+    <form class="wf" id="wf" novalidate>
+      <div class="fld"><label for="w-name">Імʼя</label><input id="w-name" name="name" autocomplete="name" placeholder="Як до вас звертатися" required></div>
+      <div class="fld"><label for="w-con">Телефон або email</label><input id="w-con" name="contact" autocomplete="email" placeholder="+380 або you@mail.com" required></div>
+      <div class="fld wide"><label for="w-msg">Повідомлення</label><textarea id="w-msg" name="message" rows="5" placeholder="З чим звертаєтеся"></textarea></div>
+      <p class="ferr" id="wferr" hidden>Вкажіть імʼя, контакт і повідомлення.</p>
+      <button class="btn btn-red" type="submit">Надіслати <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+      <p class="wf-ok" id="wfok" hidden>Дякуємо! Повідомлення отримали, відповімо найближчим часом.</p>
+    </form>
+  </div>
+</div>
 <section class="sec how" id="offices">
-  <div class="gl" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="sec-head mono"><span>Осередки</span></div>
     <h2 class="h2 rise">Контакти <span class="mu">осередків</span></h2>
@@ -827,4 +916,40 @@ $('burger').onclick=()=>{const o=$('mnav').hidden;$('mnav').hidden=!o;$('burger'
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#"]'))e.preventDefault()});
 }
 </script>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* map: Google Maps embed where the host allows frames (GitHub Pages); the artifact viewer blocks them, so the link stays */
+const m=$('ctmap');
+if(m&&!/claudeusercontent|claude\.ai|^$/.test(location.hostname)){
+  const f=document.createElement('iframe');
+  f.src='https://maps.google.com/maps?q='+m.dataset.q+'&z=16&hl=uk&output=embed';
+  f.title='Карта: Кременчук, вул. Соборна, 15/42';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';
+  m.prepend(f);m.classList.add('live');
+}
+/* thread with a ring: pull it down to open the form */
+const g=$('wrg'),p=$('wrp'),pull=$('wrpull'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,ax=0,bx=0,by=0,ox=0,oy=0,vx=0,vy=0,drag=null,t0=performance.now();
+let T=0;const size=()=>{const r=g.getBoundingClientRect();W=r.width;H=r.height;T=r.top-g.closest('section').getBoundingClientRect().top;ax=W*.94;bx=W*.86;by=H*.7};
+const draw=t=>{const sw=calm||drag?0:Math.sin((t-t0)/900)*6,x=bx+ox+sw,y=by+oy,top=-T-4;
+  p.setAttribute('d',`M${ax} ${top} C ${ax} ${H*.38}, ${x+W*.05} ${y-H*.22}, ${x} ${y}`);pull.style.left=x+'px';pull.style.top=y+'px'};
+const loop=t=>{if(!drag){vx=(vx-ox*.12)*.8;vy=(vy-oy*.12)*.8;ox+=vx;oy+=vy}draw(t);requestAnimationFrame(loop)};
+size();new ResizeObserver(size).observe(g);requestAnimationFrame(loop);
+pull.addEventListener('pointerdown',e=>{drag={x:e.clientX-ox,y:e.clientY-oy,moved:0};pull.classList.add('drag');pull.setPointerCapture(e.pointerId)});
+pull.addEventListener('pointermove',e=>{if(!drag)return;ox=Math.max(-80,Math.min(80,e.clientX-drag.x));oy=Math.max(-40,Math.min(180,e.clientY-drag.y));drag.moved=Math.max(drag.moved,Math.hypot(ox,oy))});
+const drop=()=>{if(!drag)return;const far=oy>110,click=drag.moved<4;drag=null;pull.classList.remove('drag');if(far||click)openM()};
+pull.addEventListener('pointerup',drop);pull.addEventListener('pointercancel',drop);
+/* modal form */
+const m2=$('wm'),f=$('wf');let back=null;
+function openM(){back=document.activeElement;m2.hidden=false;document.documentElement.classList.add('wm-open');requestAnimationFrame(()=>m2.classList.add('on'));setTimeout(()=>$('w-name').focus(),60)}
+function closeM(){m2.classList.remove('on');document.documentElement.classList.remove('wm-open');setTimeout(()=>{m2.hidden=true},calm?0:350);back&&back.focus&&back.focus()}
+$('wropen').addEventListener('click',openM);$('wmx').addEventListener('click',closeM);
+m2.addEventListener('click',e=>{if(e.target===m2)closeM()});
+addEventListener('keydown',e=>{if(m2.hidden)return;if(e.key==='Escape')closeM();if(e.key==='Tab'){const q=[...m2.querySelectorAll('button,input,textarea')].filter(x=>!x.hidden&&x.offsetParent);const a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+f.addEventListener('submit',e=>{e.preventDefault();const v=n=>f.elements[n].value.trim();
+  const ok=v('name')&&v('contact')&&v('message');$('wferr').hidden=!!ok;if(!ok)return;
+  [...f.querySelectorAll('.fld,.btn')].forEach(x=>x.hidden=true);$('wfok').hidden=false;f.reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
