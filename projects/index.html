@@ -920,7 +920,7 @@ const AR='<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 const kv=p=>p.c==='a'?'<span class="cv" aria-hidden="true"><img src="img/r-soft.webp" alt=""></span>':`<img class="pat" src="img/c/${p.c}.webp" alt="" style="object-fit:cover;object-position:50% ${p.a<1?30:50}%">`;
 const mz=$('mz'),big=$('open'),st={g:'',r:'',z:'',y:'',q:'',o:L[0].i},gi=i=>L.find(p=>p.i===i);
 L.forEach(p=>{const a=document.createElement('a');a.className='pol sm';a.href='#'+p.i;a.lang='uk';a.style.setProperty('--r',p.a);
-a.innerHTML=`<span class="pol-top mono"><span class="pol-n">${p.n}</span><span>${DN[p.g[0]]}</span></span><span class="pol-kv">${kv(p)}${cZ(p)}</span><span class="pol-cap"><span class="pol-t">${p.t}</span>${AR}</span><span class="pol-d">${p.s}</span>${cMeta(p)}`;p.el=a});
+a.innerHTML=`<span class="pol-top mono"><span>${DN[p.g[0]]}</span></span><span class="pol-kv">${kv(p)}${cZ(p)}</span><span class="pol-cap"><span class="pol-t">${p.t}</span>${AR}</span><span class="pol-d">${p.s}</span>${cMeta(p)}`;p.el=a});
 const R=[['','Усі регіони'],[P,P],[H,H],[K,K],[N,N],[U,U]];
 /* фільтри: g напрямок, r регіон, z статус (act = набір або триває), y рік, q пошук */
 const YS=[...new Set(L.flatMap(p=>p.ys))].sort((a,b)=>b-a),low=s=>s.toLowerCase().replace(/<[^>]+>/g,'').replace(/[«»"']/g,'');
@@ -971,7 +971,7 @@ function draw(anim){
   $('nf').hidden=!!l.length;big.hidden=!l.length;if(!l.length){shown=[];mz.style.height='0px';return}
   const o=l.find(p=>p.i===st.o)||l[0],fresh=big.dataset.i!==o.i;st.o=o.i;
   if(fresh){big.dataset.i=o.i;big.style.setProperty('--r',Math.max(1,o.a));
-    big.innerHTML=`<span class="pol-top mono"><span class="pol-n">${o.n}</span><span>${DN[o.g[0]]}</span></span><a class="pol-kv" href="../projects/project/#${o.i}" data-open>${kv(o)}${cZ(o)}</a><div class="pol-cap"><h2 class="pol-t"><a href="../projects/project/#${o.i}">${o.t}</a></h2></div><p class="big-d">${o.d}</p><dl class="fx">${o.f.map(([k,v])=>`<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('')}</dl><a class="btn btn-red" href="../projects/project/#${o.i}" data-open>Сторінка проєкту ${AR}</a>`;
+    big.innerHTML=`<span class="pol-top mono"><span>${DN[o.g[0]]}</span></span><a class="pol-kv" href="../projects/project/#${o.i}" data-open>${kv(o)}${cZ(o)}</a><div class="pol-cap"><h2 class="pol-t"><a href="../projects/project/#${o.i}">${o.t}</a></h2></div><p class="big-d">${o.d}</p><dl class="fx">${o.f.map(([k,v])=>`<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('')}</dl><a class="btn btn-red" href="../projects/project/#${o.i}" data-open>Сторінка проєкту ${AR}</a>`;
     if(anim&&!calm)big.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.16,1,.3,1)'})}
   const was=new Set(shown);
   shown=l.filter(p=>p!==o).map((p,k)=>[near(p,o),k,p]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
