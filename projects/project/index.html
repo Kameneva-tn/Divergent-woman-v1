@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Інша Жінка — проєкт</title>
-<meta name="claude:search" content="Шаблон сторінки проєкту на сайті ГО «Інша Жінка». Перший екран — паспорт проєкту: обкладинка, велика назва, донор, терміни, географія, аудиторія, ключові цифри. Нижче опис, етапи на шкалі часу, критерії участі, результати, відгуки, відео, новини, партнери, контакт і схожі проєкти. Заповнено на прикладі Tech Driven Growth.">
+<meta name="claude:search" content="Шаблон сторінки проєкту на сайті ГО «Інша Жінка». Перший екран — паспорт проєкту: обкладинка, велика назва, донор, терміни, географія, аудиторія, ключові цифри. Нижче опис, етапи на шкалі часу, критерії участі, форма реєстрації, результати, відгуки, відео, новини, партнери, контакт і схожі проєкти. Заповнено на прикладі Tech Driven Growth.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,700&family=JetBrains+Mono:wght@400;500&family=Ysabeau+Office:wght@300;900&display=swap">
 <style>
@@ -858,6 +858,29 @@ fieldset.fld{border:0;margin:0;padding:0}
 #vo .sproj{margin:0}
 #vo+.sl-ctrl{margin-top:36px}
 @media (max-width:860px){#vo .slide{grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}#vo .slide .ph-portrait{aspect-ratio:4/5}#vo .qmark{width:36px;height:22px}#vo .story{font-size:18px;margin:10px 0 10px}#vo+.sl-ctrl{margin-top:20px}}
+
+/* реєстрація на проєкт */
+.rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+.rg-l{grid-column:1/3;padding-right:48px}
+.rg-p{margin:24px 0 0;max-width:420px;font-size:20px;line-height:1.4;color:#D9D9D9}
+.wf{grid-column:3/5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px}
+.wf [hidden]{display:none!important}
+.wf .fld{display:flex;flex-direction:column;gap:6px}
+.wf .fld.wide{grid-column:1/-1}
+.wf label{font:400 11px/1.4 'JetBrains Mono',monospace;text-transform:uppercase;color:#A8A8A8}
+.wf input,.wf textarea{background:none;border:0;border-bottom:1px solid #3B3B3B;border-radius:0;color:var(--lt);font:16px/1.4 'Inter',sans-serif;padding:8px 0;outline:none;resize:vertical;width:100%}
+.wf input:focus,.wf textarea:focus{border-bottom-color:var(--red)}
+.wf input::placeholder,.wf textarea::placeholder{color:#6B6B6B}
+.wf .rg-ok{grid-column:1/-1;display:flex;align-items:center;gap:12px;font:15px/1.4 'Inter',sans-serif;text-transform:none;color:#D9D9D9;cursor:pointer}
+.wf .rg-ok input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;padding:0;border:1px solid #6B6B6B;display:grid;place-items:center;cursor:pointer}
+.wf .rg-ok input:checked{background:var(--red);border-color:var(--red)}
+.wf .rg-ok input:checked::after{content:'';width:9px;height:5px;border:solid #fff;border-width:0 0 1.6px 1.6px;transform:translateY(-1px) rotate(-45deg)}
+.wf .rg-ok input:focus-visible{outline:2px solid var(--lt);outline-offset:3px}
+.wf .btn{grid-column:1/-1;justify-self:start;margin-top:8px;cursor:pointer}
+.wf .ferr{grid-column:1/-1;margin:0;color:#FF6B6B;font-size:14px}
+.wf .wf-ok{grid-column:1/-1;margin:0;font-size:26px;line-height:1.25;letter-spacing:-.02em}
+@media (max-width:1180px){.rg{grid-template-columns:minmax(0,1fr)}.rg-l{grid-column:1;padding:0 0 40px}.wf{grid-column:1}}
+@media (max-width:860px){.wf{grid-template-columns:minmax(0,1fr)}.wf .btn{justify-self:stretch}.rg-p{font-size:17px;margin-top:16px}}
 </style>
 </head>
 <body>
@@ -1089,8 +1112,8 @@ function page(){
   $('ttl').textContent=p.t;$('line').textContent=x.line||p.s;
   const dn='<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
   /* кнопка стану набору вгорі праворуч: відкрито веде на заявку, закрито — до дат; без дат кнопки немає */
-  $('rec').innerHTML=!x.apply?'':open?`<a class="btn btn-sm btn-red" href="${x.form}" ${ext}>Набір відкрито</a>`:'<a class="btn btn-sm btn-line" href="#" data-to="stages">Набір закрито</a>';
-  $('cta').innerHTML=open?`<a class="btn btn-red" href="${x.form}" ${ext} data-cursor="Заявка">Подати заявку ${AR}</a>`:`<a class="btn btn-line" href="#" data-to="about">Читати далі ${dn}</a>`;
+  $('rec').innerHTML=!x.apply?'':open?`<a class="btn btn-sm btn-red" href="#" data-to="reg">Набір відкрито</a>`:'<a class="btn btn-sm btn-line" href="#" data-to="stages">Набір закрито</a>';
+  $('cta').innerHTML=open?`<a class="btn btn-red" href="#" data-to="reg" data-cursor="Заявка">Подати заявку ${dn}</a>`:`<a class="btn btn-line" href="#" data-to="about">Читати далі ${dn}</a>`;
   $('pass').innerHTML=pass.map(([k,v])=>`<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('')+`<div><dt class="mono">${ct[0]}</dt><dd>${ct[1]?ct[1]+'<br>':''}<a href="mailto:${ct[2]}">${ct[2]}</a></dd></div>`+(x.nums?`<div class="nums">${x.nums.map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('')}</div>`:'');
 
   const S=[];/* [якір, назва в меню, колір, вміст] */
@@ -1100,7 +1123,24 @@ function page(){
   if(x.offer)S.push(['offer','Що пропонує','light cont',head('Що пропонує')+H2(x.offer.h)+`<ol class="of">${x.offer.l.map(([a,b],k)=>`<li class="rise"><span class="n" aria-hidden="true">${k+1}</span><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol>`]);
   if(x.stages){const s=x.stages,a=day(s.from),w=day(s.to)-a,pc=(d,e=0)=>((day(d)+e*864e5-a)/w*100).toFixed(2)+'%',wd=(u,v)=>((day(v)+864e5-day(u))/w*100).toFixed(2)+'%',M=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень'];
     S.push(['stages','Етапи','dark',head('Етапи та дати')+H2(s.h)+`<div class="gt rise-x" aria-hidden="true"><div class="gt-m mono">${M.map((m,k)=>`<span style="left:${pc('2026-0'+(k+1)+'-01')}">${innerWidth<861?m.slice(0,3):m}</span>`).join('')}</div>${s.c.map((c,k)=>`<div class="gt-r"><div class="gt-b" style="left:${pc(c.sprint[0])};width:${wd(...c.sprint)}"><span>Спринт</span></div><div class="gt-b acc2" style="left:${pc(c.acc[0])};width:${wd(...c.acc)}"><span>Акселератор</span><span class="mono">${c.n}</span></div><i class="gt-p" style="left:${pc(c.demo,.5)}"><span class="mono">Demo Day</span></i></div>`).join('')}</div><div class="g4 cy">${s.c.map(c=>`<div><h3>${c.n}</h3><dl class="rw">${c.l.map(([d,t])=>`<div><dt>${d}</dt><dd>${t}</dd></div>`).join('')}</dl></div>`).join('')}</div><div class="g4 fm">${s.fm.map(([k,v])=>`<div class="in"><span class="mono">${k}</span>${v}</div>`).join('')}</div>`])}
-  if(x.who)S.push(['who','Хто може взяти участь','gray',head('Хто може взяти участь')+H2(x.who.h)+`<div class="g4 wh"><span class="mono lb">Запрошуємо</span><ul>${x.who.l.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="g4 wh prio"><span class="mono lb">Пріоритет</span><ul>${x.who.pr.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="g4 wh go-w">${open?`<div class="go"><a class="btn btn-red" href="${x.form}" ${ext} data-open>Подати заявку ${AR}</a></div>`:''}</div>`]);
+  if(x.who)S.push(['who','Хто може взяти участь','gray',head('Хто може взяти участь')+H2(x.who.h)+`<div class="g4 wh"><span class="mono lb">Запрошуємо</span><ul>${x.who.l.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="g4 wh prio"><span class="mono lb">Пріоритет</span><ul>${x.who.pr.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="g4 wh go-w">${open?`<div class="go"><a class="btn btn-red" href="#" data-to="reg" data-open>Подати заявку ${dn}</a></div>`:''}</div>`]);
+  /* реєстрація на сайті: під час набору — заявка, поза ним — контакти, щоб повідомити про наступний набір */
+  if(x.apply){const nx=x.apply.find(a=>now<day(a[0])),dm=s=>new Date(s+'T00:00:00').toLocaleDateString('uk-UA',{day:'numeric',month:'long'});
+    const T=open?['Подати заявку','до '+dm(open[1])]:['Набір закрито',nx?'наступний з '+dm(nx[0]):'залиште контакти'],
+      lead=open?'Заповніть форму, і ми звʼяжемося з вами щодо участі в програмі.':'Повідомимо, коли відкриється наступний набір.';
+    S.push(['reg','Реєстрація','dark',head('Реєстрація')+`<div class="rg"><div class="rg-l">${H2(T)}<p class="rg-p">${lead}</p></div>
+      <form class="wf" id="rgf" novalidate>
+        <div class="fld wide"><label for="r-name">Імʼя та прізвище</label><input id="r-name" name="name" autocomplete="name" required></div>
+        <div class="fld"><label for="r-tel">Телефон</label><input id="r-tel" name="tel" type="tel" autocomplete="tel" placeholder="+380" required></div>
+        <div class="fld"><label for="r-mail">Email</label><input id="r-mail" name="email" type="email" autocomplete="email" placeholder="you@mail.com" required></div>
+        <div class="fld"><label for="r-city">Місто</label><input id="r-city" name="city" autocomplete="address-level2"></div>
+        <div class="fld"><label for="r-biz">Ваш бізнес</label><input id="r-biz" name="biz" placeholder="Назва і чим займаєтеся"></div>
+        <div class="fld wide"><label for="r-why">Чому хочете взяти участь</label><textarea id="r-why" name="why" rows="3"></textarea></div>
+        <label class="rg-ok"><input type="checkbox" id="r-agree" required><span>Погоджуюся на обробку персональних даних</span></label>
+        <p class="ferr" id="rgerr" hidden>Заповніть імʼя, телефон, email і поставте згоду.</p>
+        <button class="btn btn-red" type="submit">${open?'Подати заявку':'Залишити контакти'} <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+        <p class="wf-ok" id="rgok" hidden>${open?'Дякуємо! Заявку отримали, звʼяжемося з вами.':'Дякуємо! Повідомимо про наступний набір.'}</p>
+      </form></div>`])}
   if(x.res)S.push(['results','Результати','light',head('Результати')+H2(x.res.h)+`<ul class="pw" id="pw">${x.res.l.map(([a,d,s],k)=>`<li${k?'':' class="on"'}><strong><button type="button">${a}</button></strong><p>${d}</p><div class="pw-a"><span><img src="img/t/${s}.webp" alt=""></span>${x.voices.find(v=>v.s===s).n}</div></li>`).join('')}</ul>`]);
   if(x.voices)S.push(['voices','Відгуки','dark',head('Відгуки учасниць')+`<div class="sl-view" id="vo"><div class="sl-track" id="votr">${x.voices.map(v=>`<article class="slide"><div class="ph ph-portrait"><img class="pat" src="img/t/${v.s}.webp" alt="${v.n}" loading="lazy" style="object-fit:cover;object-position:50% 25%"></div><div><svg class="qmark" viewBox="0 0 560 340" aria-hidden="true"><use href="#lips" width="560" height="340" fill="#FB0011"/></svg><p class="story">${v.q}</p><p class="mono sproj">${v.n} · ${v.b}</p></div></article>`).join('')}</div></div><div class="sl-ctrl"><span class="mono sl-count"><span id="voc">01</span> / ${String(x.voices.length).padStart(2,'0')}</span><div class="sl-bars">${x.voices.map((v,k)=>`<button${k?'':' class="on"'} type="button" aria-label="${v.n}" data-vg="${k}"></button>`).join('')}</div><div class="sl-arrows"><button class="arr" type="button" aria-label="Попередній відгук" data-vs="-1"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><button class="arr" type="button" aria-label="Наступний відгук" data-vs="1"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div></div>`]);
   if(x.video)S.push(['video','Відео','gray',head('Відео і кадри')+`<a class="vd" href="${x.video.u}" ${ext} data-cursor="Дивитися"><img src="img/c/${x.video.c}.webp" alt="Учасниці програми на фінальній онлайн-зустрічі"><span class="vd-c"><span>${x.video.t}</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M9 5v30l25-15z"/></svg></span></a><div class="gal">${x.video.g.map(([c,t])=>`<img src="img/c/${c}.webp" alt="${t}">`).join('')}</div>`]);
@@ -1116,6 +1156,7 @@ function page(){
   gone.forEach(f=>f());gone=[];
   $('body').querySelectorAll('.rise,.sec-head,.rise-x').forEach(e=>io.observe(e));
   document.querySelectorAll('.rail').forEach(drag);
+  const rf=$('rgf');if(rf)rf.addEventListener('submit',e=>{e.preventDefault();const v=n=>rf.elements[n].value.trim(),ok=v('name')&&v('tel')&&v('email')&&rf.elements['r-agree'].checked;$('rgerr').hidden=ok;if(!ok)return;[...rf.querySelectorAll('.fld,.btn,.rg-ok')].forEach(x=>x.hidden=true);$('rgok').hidden=false;rf.reset()});
   if(x.voices){/* як «Історії учасниць» на головній: стрічка слайдів, риски, лічильник, стрілки, свайп */const tr=$('votr'),n=x.voices.length,bars=[...document.querySelectorAll('[data-vg]')],vc=$('voc');let cur=0;const go=k=>{cur=(k+n)%n;tr.style.transform=`translateX(${-100*cur}%)`;vc.textContent=String(cur+1).padStart(2,'0');bars.forEach((b,j)=>b.classList.toggle('on',j===cur))};bars.forEach((b,k)=>b.onclick=()=>go(k));document.querySelectorAll('[data-vs]').forEach(b=>b.onclick=()=>go(cur+ +b.dataset.vs));const vw=$('vo');let sx=null,sy=0;vw.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});vw.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true})}
   const pw=$('pw');if(pw)['mouseover','focusin','click'].forEach(n=>pw.addEventListener(n,e=>{const r=e.target.closest('li');if(r)pw.querySelectorAll('li').forEach(l=>l.classList.toggle('on',l===r))}));
   fit();onScroll();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Інша Жінка — проєкти</title>
-<meta name="claude:search" content="Каталог проєктів ГО «Інша Жінка»: стрічка карток на чорному за принципом Pinterest. Відкритий проєкт стоїть великою карткою зліва з превʼю, описом і фактами, решта обтікає його справа і знизу, починаючи зі споріднених. Фільтри за напрямком і регіоном, блок партнерства.">
+<meta name="claude:search" content="Каталог проєктів ГО «Інша Жінка» з формою «Запропонувати партнерство» у вікні: стрічка карток на чорному за принципом Pinterest. Відкритий проєкт стоїть великою карткою зліва з превʼю, описом і фактами, решта обтікає його справа і знизу, починаючи зі споріднених. Фільтри за напрямком і регіоном, блок партнерства.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,700&family=JetBrains+Mono:wght@400;500&family=Ysabeau+Office:wght@300;900&display=swap">
 <style>
@@ -765,6 +765,31 @@ fieldset.fld{border:0;margin:0;padding:0}
 .cur.inv{background:var(--lt)}
 .pt-act .btn-light:hover,.pt-act .btn-light:focus-visible{background:#000;color:var(--lt)}
 .big-c a.pol-kv{display:block;color:inherit}.big-c .pol-t a{color:inherit;text-decoration:none}.big-c .pol-t a:hover{text-decoration:underline;text-decoration-color:#FB0011;text-decoration-thickness:1px;text-underline-offset:.12em}
+
+/* форма «Запропонувати партнерство»: вікно поверх сторінки, як «Напишіть нам» на «Контактах» */
+.wm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s var(--ei)}
+.wm[hidden]{display:none}
+.wm.on{opacity:1}
+.wm-p{position:relative;width:min(1100px,100%);max-height:calc(100dvh - 48px);overflow:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding:56px 56px 60px;background:#0E0E0E;color:var(--lt);border:1px solid #2E2E2E;clip-path:polygon(0 0,100% 0,100% 100%,48.8px 100%,0 calc(100% - 30px));transform:translateY(24px);transition:transform .5s var(--ep)}
+.wm.on .wm-p{transform:none}
+.wm-h{margin:0 0 20px;font-weight:400;font-size:clamp(36px,3.6vw,52px);line-height:.94;letter-spacing:-.045em}
+.wm-h .mu{color:#6B6B6B}
+.wm-l p{margin:0;max-width:320px;color:#A8A8A8;font-size:17px;line-height:1.45}
+.wm-x{position:absolute;top:18px;right:18px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--lt);cursor:pointer}
+.wm-x:hover{color:var(--red)}
+.wf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;align-content:start;padding-top:8px}
+.wf [hidden]{display:none!important}
+.wf .fld{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0}
+.wf .fld.wide{grid-column:1/-1}
+.wf label{font:400 11px/1.4 'JetBrains Mono',monospace;text-transform:uppercase;color:#A8A8A8}
+.wf input,.wf textarea{background:none;border:0;border-bottom:1px solid #3B3B3B;border-radius:0;color:var(--lt);font:16px/1.4 'Inter',sans-serif;padding:8px 0;outline:none;resize:vertical;width:100%}
+.wf input:focus,.wf textarea:focus{border-bottom-color:var(--red)}
+.wf input::placeholder,.wf textarea::placeholder{color:#6B6B6B}
+.wf .btn{grid-column:1/-1;justify-self:end;margin-top:8px;cursor:pointer}
+.wf .ferr{grid-column:1/-1;margin:0;color:#FF6B6B;font-size:14px}
+.wf .wf-ok{grid-column:1/-1;margin:0;font-size:26px;line-height:1.25;letter-spacing:-.02em}
+html.wm-open,html.wm-open body{overflow:hidden}
+@media (max-width:860px){.wm{padding:0;place-items:stretch}.wm-p{grid-template-columns:minmax(0,1fr);gap:32px;max-height:100dvh;height:100dvh;padding:72px 20px 40px;clip-path:none;border:0}.wf{grid-template-columns:minmax(0,1fr)}.wf .btn{justify-self:stretch}}
 </style>
 </head>
 <body>
@@ -844,7 +869,7 @@ fieldset.fld{border:0;margin:0;padding:0}
 <section class="sec light prs" id="partner">
   <div class="gl" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wrap"><div class="sec-head mono"><span>Партнерство</span></div>
     <div class="cta-grid rise"><div><h2 class="h2">Маєте ідею<br><span class="mu">спільного проєкту?</span></h2><p class="cta-p lead">Реалізуємо програми разом із міжнародними донорами, владою та бізнесом. Повністю комплаєнтний партнер ООН з 2023 року.</p></div>
-    <div class="cta-r"><a class="redblock" href="#" data-open><span class="rb-top"><span class="mono">Донорам і організаціям</span><svg class="rb-ico" viewBox="0 0 40 40" aria-hidden="true"><use href="#r-soft" width="40" height="40" fill="currentColor"/></svg></span><span class="rb-t">Запропонувати партнерство</span></a></div></div>
+    <div class="cta-r"><a class="redblock" href="#partner-form" data-open data-pf aria-haspopup="dialog" aria-controls="pm"><span class="rb-top"><span class="mono">Донорам і організаціям</span><svg class="rb-ico" viewBox="0 0 40 40" aria-hidden="true"><use href="#r-soft" width="40" height="40" fill="currentColor"/></svg></span><span class="rb-t">Запропонувати партнерство</span></a></div></div>
   </div>
 </section>
 <footer class="ftr">
@@ -852,7 +877,7 @@ fieldset.fld{border:0;margin:0;padding:0}
     <div class="fgrid">
       <div><p class="slogan" style="margin-top:0">Через освіту до ґендерної рівності</p><div class="socials"><a class="soc" href="https://www.facebook.com/divergentwoman/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21"></path></svg></a><a class="soc" href="https://www.instagram.com/divergent_woman_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor"></circle></svg></a><a class="soc" href="https://www.youtube.com/channel/UClQ82FhwUV_XWBJK-yuBDzw" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"></rect><path d="M10 9.3v5.4l4.6-2.7Z" fill="currentColor"></path></svg></a><a class="soc" href="https://m.me/divergentwoman" target="_blank" rel="noopener" aria-label="Messenger"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11.2c0 2.6 1.3 4.9 3.3 6.4V21l3-1.7c.9.3 1.8.4 2.7.4 5 0 9-3.6 9-8.2S17 3 12 3Z"></path><path d="m7.5 13.5 3-3 2.5 2 3.5-3"></path></svg></a></div></div>
       <div><p class="fh mono">Розділи</p><ul class="flist"><li><a href="../about/">Про нас</a></li><li><a href="../projects/">Проєкти</a></li><li><a href="../network/">Мережа</a></li><li><a href="../media/">Медіа</a></li><li><a href="../transparency/">Прозорість</a></li><li><a href="../contacts/">Контакти</a></li></ul></div>
-      <div><p class="fh mono">Допомогти</p><ul class="flist"><li><a href="#">Підтримати</a></li><li><a href="#">Доєднатися</a></li><li><a href="../network/#lead">Очолити представництво</a></li><li><a href="#">Стати партнером</a></li></ul></div>
+      <div><p class="fh mono">Допомогти</p><ul class="flist"><li><a href="#">Підтримати</a></li><li><a href="#">Доєднатися</a></li><li><a href="../network/#lead">Очолити представництво</a></li><li><a href="#partner-form" data-pf aria-haspopup="dialog" aria-controls="pm">Стати партнером</a></li></ul></div>
       <div class="fcon"><p class="fh mono">Контакти</p><ul class="flist fcontacts"><li><a href="tel:+380501497063">+38 050 149 70 63</a></li><li><a href="mailto:womandivergent@gmail.com">womandivergent@gmail.com</a></li><li>Кременчук, вул. Соборна, 15/42</li></ul></div>
     </div>
     <div class="fbottom">
@@ -1023,4 +1048,35 @@ $('subf').addEventListener('submit',e=>{e.preventDefault();e.target.querySelecto
 $('burger').onclick=()=>{const o=$('mnav').hidden;$('mnav').hidden=!o;$('burger').setAttribute('aria-expanded',o)};
 }
 </script>
+<div class="wm" id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pmh">
+  <div class="wm-p">
+    <button class="wm-x" type="button" id="pmx" aria-label="Закрити"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+    <div class="wm-l">
+      <h2 class="wm-h" id="pmh">Запропонувати<br><span class="mu">партнерство</span></h2>
+      <p>Донорам, владі, бізнесу й організаціям. Опишіть ідею спільного проєкту, і ми звʼяжемося з вами.</p>
+    </div>
+    <form class="wf" id="pf" novalidate>
+      <div class="fld"><label for="p-name">Імʼя</label><input id="p-name" name="name" autocomplete="name" placeholder="Як до вас звертатися" required></div>
+      <div class="fld"><label for="p-org">Організація</label><input id="p-org" name="org" autocomplete="organization" placeholder="Назва організації"></div>
+      <div class="fld wide"><label for="p-con">Телефон або email</label><input id="p-con" name="contact" autocomplete="email" placeholder="+380 або you@mail.com" required></div>
+      <div class="fld wide"><label for="p-msg">Ідея проєкту</label><textarea id="p-msg" name="message" rows="5" placeholder="Коротко: що пропонуєте, для кого, де"></textarea></div>
+      <p class="ferr" id="pferr" hidden>Вкажіть імʼя, контакт та ідею проєкту.</p>
+      <button class="btn btn-red" type="submit">Надіслати <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+      <p class="wf-ok" id="pfok" hidden>Дякуємо! Ми отримали вашу пропозицію і звʼяжемося з вами.</p>
+    </form>
+  </div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),m=$('pm'),f=$('pf'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let back=null;
+const open=()=>{back=document.activeElement;m.hidden=false;document.documentElement.classList.add('wm-open');requestAnimationFrame(()=>m.classList.add('on'));setTimeout(()=>$('p-name').focus(),60)};
+const close=()=>{m.classList.remove('on');document.documentElement.classList.remove('wm-open');setTimeout(()=>{m.hidden=true},calm?0:350);back&&back.focus&&back.focus()};
+document.querySelectorAll('[data-pf]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
+$('pmx').addEventListener('click',close);m.addEventListener('click',e=>{if(e.target===m)close()});
+addEventListener('keydown',e=>{if(m.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){const q=[...m.querySelectorAll('button,input,textarea')].filter(x=>!x.hidden&&x.offsetParent);const a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+f.addEventListener('submit',e=>{e.preventDefault();const v=n=>f.elements[n].value.trim();const ok=v('name')&&v('contact')&&v('message');$('pferr').hidden=!!ok;if(!ok)return;
+  [...f.querySelectorAll('.fld,.btn')].forEach(x=>x.hidden=true);$('pfok').hidden=false;f.reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
