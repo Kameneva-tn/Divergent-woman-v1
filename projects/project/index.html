@@ -851,6 +851,13 @@ fieldset.fld{border:0;margin:0;padding:0}
 #tags a{color:inherit;text-decoration:none;background-image:linear-gradient(#FB0011,#FB0011);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}#tags a:hover{background-size:100% 1px}
 
 .story b{font-weight:inherit}
+/* відгуки на сторінці проєкту: компактний слайдер */
+#vo .slide{grid-template-columns:260px minmax(0,1fr);gap:56px}
+#vo .qmark{width:56px;height:34px}
+#vo .story{font-size:clamp(22px,2vw,30px);line-height:1.18;margin:18px 0 18px;max-width:680px}
+#vo .sproj{margin:0}
+#vo+.sl-ctrl{margin-top:36px}
+@media (max-width:860px){#vo .slide{grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}#vo .slide .ph-portrait{aspect-ratio:4/5}#vo .qmark{width:36px;height:22px}#vo .story{font-size:18px;margin:10px 0 10px}#vo+.sl-ctrl{margin-top:20px}}
 </style>
 </head>
 <body>
