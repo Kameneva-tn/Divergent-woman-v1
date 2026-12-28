@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Інша Жінка — прозорість</title>
-<meta name="claude:search" content="Сторінка «Прозорість» ГО «Інша Жінка»: заява про відкритість, відкрита банківська виписка з великим IBAN і кнопкою копіювання, річні звіти з 2020 року у вигляді обкладинок з великим роком, документи організації та десять політик, блок «Підтримати». Схоже на сторінку звітності фонду.">
+<meta name="claude:search" content="Сторінка «Прозорість» ГО «Інша Жінка»: заява про відкритість, відкрита банківська виписка з великим IBAN і кнопкою копіювання, річні звіти з 2020 року у вигляді обкладинок з великим роком, документи організації та десять політик, блок «Підтримати». Схоже на сторінку звітності фонду. Акордеон FAQ: куди переказати кошти, на що вони йдуть, у якій валюті, як перевірити витрати.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,700&family=JetBrains+Mono:wght@400;500&family=Ysabeau+Office:wght@300;900&display=swap">
 <style>
@@ -841,6 +841,33 @@ fieldset.fld{border:0;margin:0;padding:0}
 }
 #support .redblock{background:#C9000E}#support .redblock::before{background:url(img/pomada.webp) 30% 100%/cover}
 
+
+/* FAQ: акордеон — питання і тонкий червоний плюс, по кліку хрестик, питання підкреслене червоним */
+.faq{background:#000;color:var(--lt)}
+.faq .sec-head{border-color:#2E2E2E;color:#A8A8A8}
+.faq .sec-head::before{background:var(--lt)}
+.fq-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+.fq-g .h2{grid-column:1/2;padding-right:24px}
+.fq-l{grid-column:2/5;list-style:none;margin:0;padding:0;border-top:1px solid #2E2E2E}
+.fq{border-bottom:1px solid #2E2E2E}
+.fq-q{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;width:100%;padding:26px 0;border:0;background:none;color:inherit;text-align:left;font:400 clamp(20px,1.7vw,26px)/1.25 'Inter',sans-serif;letter-spacing:-.02em;cursor:pointer}
+.fq-q>span{text-decoration-line:none;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:.18em}
+.fq-q:hover>span,.fq.open .fq-q>span{text-decoration-line:underline}
+.fq-q:focus-visible{outline:2px solid var(--lt);outline-offset:4px}
+.fq-q>i{position:relative;flex:none;width:20px;height:20px;margin-top:.2em;transition:transform .3s var(--ep)}
+.fq-q>i::before,.fq-q>i::after{content:'';position:absolute;background:var(--red)}
+.fq-q>i::before{left:0;right:0;top:9.25px;height:1.5px}
+.fq-q>i::after{top:0;bottom:0;left:9.25px;width:1.5px}
+.fq.open .fq-q>i{transform:rotate(45deg)}
+.fq-a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ep),visibility .45s}
+.fq.open .fq-a{grid-template-rows:1fr;visibility:visible}
+.fq-a>div{overflow:hidden;min-height:0}
+.fq-a p{margin:0 0 14px;max-width:680px;font-size:17px;line-height:1.5;color:#D9D9D9}
+.fq-a p:last-child{margin-bottom:28px}
+.fq-a a{color:var(--lt);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.2em}
+.fq-a .fq-iban{font-size:15px;letter-spacing:.04em;color:var(--lt)}
+@media (max-width:1180px){.fq-g{grid-template-columns:minmax(0,1fr)}.fq-g .h2{grid-column:1;padding:0 0 32px}.fq-l{grid-column:1}}
+@media (max-width:860px){.fq-q{padding:20px 0;font-size:19px;gap:20px}.fq-a p{font-size:16px}}
 </style>
 </head>
 <body>
@@ -950,6 +977,12 @@ fieldset.fld{border:0;margin:0;padding:0}
     <p class="note">Політики оприлюднені англійською.</p>
   </div>
 </section>
+<section class="sec faq" id="faq">
+  <div class="wrap"><div class="sec-head mono"><span>Питання</span></div>
+    <div class="fq-g"><h2 class="h2 rise">Питання<br><span class="mu">й відповіді</span></h2>
+    <ul class="fq-l rise"><li class="fq"><button class="fq-q" type="button" aria-expanded="false" aria-controls="fqa1" id="fqq1" data-cursor="Відкрити"><span>Куди можна переказати кошти?</span><i aria-hidden="true"></i></button><div class="fq-a" id="fqa1" role="region" aria-labelledby="fqq1"><div><p>Двома способами. Карткою будь-якого банку через WayForPay: кнопка «Підтримати» внизу сторінки. Або переказом на рахунок ГО «Інша Жінка» в ПриватБанку:</p><p class="fq-iban mono">UA41 3052 9900 0002 6007 0012 0581 1</p></div></div></li><li class="fq"><button class="fq-q" type="button" aria-expanded="false" aria-controls="fqa2" id="fqq2" data-cursor="Відкрити"><span>На що йдуть кошти?</span><i aria-hidden="true"></i></button><div class="fq-a" id="fqa2" role="region" aria-labelledby="fqq2"><div><p>На підтримку жінок, протидію домашньому насильству, працевлаштування й освіту людей з інвалідністю, підтримку самотніх матерів і людей літнього віку, а зараз — на нашу роботу в умовах війни.</p></div></div></li><li class="fq"><button class="fq-q" type="button" aria-expanded="false" aria-controls="fqa3" id="fqq3" data-cursor="Відкрити"><span>У якій валюті можна підтримати?</span><i aria-hidden="true"></i></button><div class="fq-a" id="fqa3" role="region" aria-labelledby="fqq3"><div><p>Через WayForPay можна платити карткою в будь-якій валюті: суму в гривнях банк вашої картки сконвертує сам. Переказ на рахунок у ПриватБанку — у гривнях.</p><p>Щоб переказати долари чи євро з-за кордону, напишіть нам на <a href="mailto:womandivergent@gmail.com">womandivergent@gmail.com</a>, і ми надішлемо реквізити.</p></div></div></li><li class="fq"><button class="fq-q" type="button" aria-expanded="false" aria-controls="fqa4" id="fqq4" data-cursor="Відкрити"><span>Як перевірити, куди пішли гроші?</span><i aria-hidden="true"></i></button><div class="fq-a" id="fqa4" role="region" aria-labelledby="fqq4"><div><p>Рахунок має нульовий баланс, і кожну транзакцію по ньому видно у відкритій виписці ПриватБанку: і надходження, і витрати. Скопіюйте IBAN, натисніть «Переглянути виписку» і вставте номер у поле пошуку.</p><p>Підсумки за рік — у річних звітах з 2020 року.</p></div></div></li><li class="fq"><button class="fq-q" type="button" aria-expanded="false" aria-controls="fqa5" id="fqq5" data-cursor="Відкрити"><span>Чи є звіти й документи англійською?</span><i aria-hidden="true"></i></button><div class="fq-a" id="fqa5" role="region" aria-labelledby="fqq5"><div><p>Так. Річні звіти за 2024 і 2025 роки — українською та англійською в одному файлі. Організаційна структура, легалізація й усі політики оприлюднені англійською.</p></div></div></li><li class="fq"><button class="fq-q" type="button" aria-expanded="false" aria-controls="fqa6" id="fqq6" data-cursor="Відкрити"><span>Як ще можна допомогти, окрім грошей?</span><i aria-hidden="true"></i></button><div class="fq-a" id="fqa6" role="region" aria-labelledby="fqq6"><div><p>Долучитися волонтеркою, запропонувати партнерство або відкрити представництво «Іншої Жінки» у своєму місті. Напишіть нам на сторінці <a href="../contacts/">«Контакти»</a> або заповніть анкету на сторінці <a href="../network/">«Мережа»</a>.</p></div></div></li></ul></div>
+  </div>
+</section>
 <section class="sec light prs" id="support">
   <div class="gl" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wrap"><div class="sec-head mono"><span>Підтримати</span></div>
     <div class="cta-grid rise"><div><h2 class="h2">Допомагаючи нам,<br><span class="mu">ви допомагаєте багатьом</span></h2><p class="cta-p lead">Кожен переказ видно у відкритій виписці, а результати — у щорічних звітах.</p></div>
@@ -1000,6 +1033,11 @@ $('copy').onclick=copy;$('iban').onclick=copy;$('iban').dataset.cursor='Копі
 $('subf').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('button').textContent='Дякуємо!'});
 $('burger').onclick=()=>{const o=$('mnav').hidden;$('mnav').hidden=!o;$('burger').setAttribute('aria-expanded',o)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+}
+</script>
+<script>
+{
+document.querySelectorAll('.fq-q').forEach(b=>b.addEventListener('click',()=>{const li=b.parentElement,o=li.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.dataset.cursor=o?'Закрити':'Відкрити'}));
 }
 </script>
 </body></html>
